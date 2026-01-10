@@ -3,7 +3,7 @@ package dev.mrshawn.pokeblocks.item.client;
 import dev.mrshawn.pokeblocks.Pokeblocks;
 import dev.mrshawn.pokeblocks.constants.ResourceConstants;
 import dev.mrshawn.pokeblocks.item.custom.PokedollBlockItem;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 
 public class PokedollBlockItemModel extends GeoModel<PokedollBlockItem> {
@@ -25,18 +25,18 @@ public class PokedollBlockItemModel extends GeoModel<PokedollBlockItem> {
 	}
 
 	@Override
-	public Identifier getModelResource(PokedollBlockItem animatable) {
-		return new Identifier(Pokeblocks.MOD_ID, "geo/" + modelResourcePath);
+	public ResourceLocation getModelResource(PokedollBlockItem animatable) {
+		return ResourceLocation.fromNamespaceAndPath(Pokeblocks.MOD_ID, "geo/" + modelResourcePath);
 	}
 
 	@Override
-	public Identifier getTextureResource(PokedollBlockItem animatable) {
-		return new Identifier(Pokeblocks.MOD_ID, "textures/block/" + textureResourcePath);
+	public ResourceLocation getTextureResource(PokedollBlockItem animatable) {
+		return ResourceLocation.fromNamespaceAndPath(Pokeblocks.MOD_ID, "textures/block/" + textureResourcePath);
 	}
 
 	@Override
-	public Identifier getAnimationResource(PokedollBlockItem animatable) {
-		return new Identifier(Pokeblocks.MOD_ID, "animations/block/" + animationResourcePath);
+	public ResourceLocation getAnimationResource(PokedollBlockItem animatable) {
+		return ResourceLocation.fromNamespaceAndPath(Pokeblocks.MOD_ID, "animations/block/" + animationResourcePath);
 	}
 
 }

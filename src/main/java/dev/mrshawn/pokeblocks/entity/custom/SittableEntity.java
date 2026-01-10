@@ -2,74 +2,68 @@ package dev.mrshawn.pokeblocks.entity.custom;
 
 import dev.mrshawn.pokeblocks.block.custom.SittablePokedollBlock;
 import dev.mrshawn.pokeblocks.entity.ModEntities;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.EntityType;
-import net.minecraft.entity.MovementType;
-import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.packet.s2c.play.EntitySpawnS2CPacket;
-import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.World;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MoverType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.level.Level;
 
 public class SittableEntity extends Entity {
 
-	public SittableEntity(EntityType<?> type, World world) {
+	public SittableEntity(EntityType<?> type, Level world) {
 		super(type, world);
-		this.noClip = true;
+		this.noPhysics = true;
 		this.setInvisible(true);
 	}
 
-	public SittableEntity(World world, BlockPos pos, double yOffset) {
-		this(ModEntities.SITTABLE, world);
-		this.setPosition(pos.getX() + 0.5, pos.getY() + yOffset, pos.getZ() + 0.5);
+	public SittableEntity(Level world, BlockPos pos, double yOffset) {
+		this(ModEntities.SITTABLE.get(), world);
+		this.setPos(pos.getX() + 0.5, pos.getY() + yOffset, pos.getZ() + 0.5);
 	}
 
 	@Override
-	protected void initDataTracker() {
-		// No data to track
+	protected void defineSynchedData(SynchedEntityData.Builder builder) {
+		// No synched data to define
 	}
 
 	@Override
-	protected void readCustomDataFromNbt(NbtCompound nbt) {
+	protected void readAdditionalSaveData(CompoundTag nbt) {
 		// No custom data to read
 	}
 
 	@Override
-	protected void writeCustomDataToNbt(NbtCompound nbt) {
+	protected void addAdditionalSaveData(CompoundTag nbt) {
 		// No custom data to write
-	}
-
-	@Override
-	public Packet<ClientPlayPacketListener> createSpawnPacket() {
-		return new EntitySpawnS2CPacket(this);
 	}
 
 	@Override
 	public void tick() {
 		super.tick();
 
-		if (this.getWorld().isClient) return;
+		if (this.level().isClientSide()) return;
 
 		// If no passengers or the block is gone, remove this entity
-		if (this.getPassengerList().isEmpty() ||
-				!(this.getWorld().getBlockState(new BlockPos((int) this.getX(), (int) (this.getY() - 0.5), (int) this.getZ()))
+		if (this.getPassengers().isEmpty() ||
+				!(this.level().getBlockState(BlockPos.containing(this.getX(), this.getY() - 0.5, this.getZ()))
 						.getBlock() instanceof SittablePokedollBlock)) {
 			this.discard();
 		}
 	}
 
 	@Override
-	public void removePassenger(Entity passenger) {
+	protected void removePassenger(Entity passenger) {
 		super.removePassenger(passenger);
 
 		// Position the dismounting entity in front of the block
-		if (passenger instanceof PlayerEntity) {
-			BlockPos blockPos = this.getBlockPos().down();
-			Vec3d direction = passenger.getRotationVector().multiply(0.5);
-			passenger.setPosition(
+		if (passenger instanceof Player) {
+			BlockPos blockPos = this.blockPosition().below();
+			Vec3 direction = passenger.getLookAngle().scale(0.5);
+			passenger.setPos(
 					blockPos.getX() + 0.5 + direction.x,
 					blockPos.getY() + 1.0,
 					blockPos.getZ() + 0.5 + direction.z
@@ -78,8 +72,8 @@ public class SittableEntity extends Entity {
 	}
 
 	@Override
-	public double getMountedHeightOffset() {
-		return 0.0; // Adjust based on visual needs
+	protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float partialTick) {
+		return new Vec3(0.0, 0.0, 0.0); // Adjust based on visual needs
 	}
 
 	// This is crucial for preventing movement
@@ -90,7 +84,7 @@ public class SittableEntity extends Entity {
 
 	// Prevent movement completely
 	@Override
-	public void move(MovementType movementType, Vec3d movement) {
+	public void move(MoverType movementType, Vec3 movement) {
 		// Do nothing - prevents any movement
 	}
 

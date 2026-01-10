@@ -1,9 +1,9 @@
 package dev.mrshawn.pokeblocks.item.client;
 
 import dev.mrshawn.pokeblocks.item.custom.PokedollBlockItem;
-import net.minecraft.client.render.RenderLayer;
-import net.minecraft.client.render.VertexConsumerProvider;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoItemRenderer;
 
@@ -14,8 +14,8 @@ public class PokedollBlockItemRenderer extends GeoItemRenderer<PokedollBlockItem
 	}
 
 	@Override
-	public RenderLayer getRenderType(PokedollBlockItem animatable, Identifier texture, VertexConsumerProvider bufferSource, float partialTick) {
-		return RenderLayer.getEntityTranslucent(texture);
+	public RenderType getRenderType(PokedollBlockItem animatable, ResourceLocation texture, MultiBufferSource bufferSource, float partialTick) {
+		return RenderType.entityTranslucent(texture);
 	}
 
 }

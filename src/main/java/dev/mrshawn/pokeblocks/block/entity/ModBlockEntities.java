@@ -34,10 +34,10 @@ import dev.mrshawn.pokeblocks.block.entity.bulbasaur.PokedollBulbasaurBlockEntit
 import dev.mrshawn.pokeblocks.block.entity.bulbasaur.PokedollGiganticBulbasaurBlockEntity;
 import dev.mrshawn.pokeblocks.block.entity.bulbasaur.PokedollGiganticShinyBulbasaurBlockEntity;
 import dev.mrshawn.pokeblocks.block.entity.bulbasaur.PokedollShinyBulbasaurBlockEntity;
-import dev.mrshawn.pokeblocks.block.entity.bulbasaur.posed.PokedollBulbasaurPosedBlockEntity;
-import dev.mrshawn.pokeblocks.block.entity.bulbasaur.posed.PokedollGiganticBulbasaurPosedBlockEntity;
-import dev.mrshawn.pokeblocks.block.entity.bulbasaur.posed.PokedollGiganticShinyBulbasaurPosedBlockEntity;
-import dev.mrshawn.pokeblocks.block.entity.bulbasaur.posed.PokedollShinyBulbasaurPosedBlockEntity;
+import dev.mrshawn.pokeblocks.block.entity.bulbasaur.worldPositioned.PokedollBulbasaurPosedBlockEntity;
+import dev.mrshawn.pokeblocks.block.entity.bulbasaur.worldPositioned.PokedollGiganticBulbasaurPosedBlockEntity;
+import dev.mrshawn.pokeblocks.block.entity.bulbasaur.worldPositioned.PokedollGiganticShinyBulbasaurPosedBlockEntity;
+import dev.mrshawn.pokeblocks.block.entity.bulbasaur.worldPositioned.PokedollShinyBulbasaurPosedBlockEntity;
 import dev.mrshawn.pokeblocks.block.entity.calyrex.PokedollCalyrexBlockEntity;
 import dev.mrshawn.pokeblocks.block.entity.calyrex.PokedollGiganticCalyrexBlockEntity;
 import dev.mrshawn.pokeblocks.block.entity.calyrex.PokedollGiganticShinyCalyrexBlockEntity;
@@ -281,2184 +281,1282 @@ import dev.mrshawn.pokeblocks.block.entity.wooper.PokedollGiganticWooperBlockEnt
 import dev.mrshawn.pokeblocks.block.entity.wooper.PokedollShinyWooperBlockEntity;
 import dev.mrshawn.pokeblocks.block.entity.wooper.PokedollWooperBlockEntity;
 import dev.mrshawn.pokeblocks.constants.PokeIDs;
-import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
-import net.minecraft.block.entity.BlockEntity;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.registry.Registries;
-import net.minecraft.registry.Registry;
-import net.minecraft.util.Identifier;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.core.registries.BuiltInRegistries;
+
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.minecraft.core.registries.Registries;
 
 public class ModBlockEntities {
 
-	public static BlockEntityType<PokedollCalyrexBlockEntity> POKEDOLL_CALYREX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyCalyrexBlockEntity> POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollCalyrexAnimatedBlockEntity> POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyCalyrexAnimatedBlockEntity> POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollBulbasaurBlockEntity> POKEDOLL_BULBASAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyBulbasaurBlockEntity> POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollBulbasaurPosedBlockEntity> POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyBulbasaurPosedBlockEntity> POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollSquirtleBlockEntity> POKEDOLL_SQUIRTLE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySquirtleBlockEntity> POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollCharmanderBlockEntity> POKEDOLL_CHARMANDER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyCharmanderBlockEntity> POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollLickitungBlockEntity> POKEDOLL_LICKITUNG_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyLickitungBlockEntity> POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollMareepBlockEntity> POKEDOLL_MAREEP_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyMareepBlockEntity> POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollFlaaffyBlockEntity> POKEDOLL_FLAAFFY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyFlaaffyBlockEntity> POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollSmolivBlockEntity> POKEDOLL_SMOLIV_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySmolivBlockEntity> POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollDollivBlockEntity> POKEDOLL_DOLLIV_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyDollivBlockEntity> POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollArbolivaBlockEntity> POKEDOLL_ARBOLIVA_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyArbolivaBlockEntity> POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollWashingMachineBlockEntity> POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollSnorlaxBlockEntity> POKEDOLL_SNORLAX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySnorlaxBlockEntity> POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollAmpharosBlockEntity> POKEDOLL_AMPHAROS_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyAmpharosBlockEntity> POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollSentretBlockEntity> POKEDOLL_SENTRET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySentretBlockEntity> POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollFurretBlockEntity> POKEDOLL_FURRET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyFurretBlockEntity> POKEDOLL_SHINY_FURRET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollApplinBasketBlockEntity> POKEDOLL_APPLIN_BASKET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyApplinBasketBlockEntity> POKEDOLL_SHINY_APPLIN_BASKET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollMunchlaxBlockEntity> POKEDOLL_MUNCHLAX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyMunchlaxBlockEntity> POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollRabscaBlockEntity> POKEDOLL_RABSCA_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyRabscaBlockEntity> POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollRellorBlockEntity> POKEDOLL_RELLOR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyRellorBlockEntity> POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollWartortleBlockEntity> POKEDOLL_WARTORTLE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyWartortleBlockEntity> POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollSableyeBlockEntity> POKEDOLL_SABLEYE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySableyeBlockEntity> POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollAbsolBlockEntity> POKEDOLL_ABSOL_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyAbsolBlockEntity> POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollHappinyBlockEntity> POKEDOLL_HAPPINY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyHappinyBlockEntity> POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollIvysaurBlockEntity> POKEDOLL_IVYSAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyIvysaurBlockEntity> POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollVenusaurBlockEntity> POKEDOLL_VENUSAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyVenusaurBlockEntity> POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollAiruhseaFigurineBlockEntity> POKEDOLL_AIRUHSEA_FIGURINE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollDamorgoFigurineBlockEntity> POKEDOLL_DAMORGO_FIGURINE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollDoncheadleFigurineBlockEntity> POKEDOLL_DONCHEADLE_FIGURINE_BLOCK_ENTITY;
-
-    public static BlockEntityType<PokedollMik03FigurineBlockEntity> FIGURINE_MIK_03_BLOCK_ENTITY;
-
-    public static BlockEntityType<PokedollPohelloFigurineBlockEntity> FIGURINE_POHELLO_BLOCK_ENTITY;
-
-    public static BlockEntityType<PokedollCheezygrateFigurineBlockEntity> FIGURINE_CHEEZYGRATE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollExhsFigurineBlockEntity> FIGURINE_EXHS_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollMorphFigurineBlockEntity> FIGURINE___MORPH_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollMagikarpFishbowlBlockEntity> POKEDOLL_MAGIKARP_FISHBOWL_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyMagikarpFishbowlBlockEntity> POKEDOLL_SHINY_MAGIKARP_FISHBOWL_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollPokemonTrophyBlockEntity> POKEDOLL_POKEMON_TROPHY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollBlastoiseBlockEntity> POKEDOLL_BLASTOISE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyBlastoiseBlockEntity> POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollSwinubBlockEntity> POKEDOLL_SWINUB_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySwinubBlockEntity> POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollWooperBlockEntity> POKEDOLL_WOOPER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyWooperBlockEntity> POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollQuagsireBlockEntity> POKEDOLL_QUAGSIRE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyQuagsireBlockEntity> POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticAbsolBlockEntity> GIGANTIC_POKEDOLL_ABSOL_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyAbsolBlockEntity> GIGANTIC_POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticAmpharosBlockEntity> GIGANTIC_POKEDOLL_AMPHAROS_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyAmpharosBlockEntity> GIGANTIC_POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticArbolivaBlockEntity> GIGANTIC_POKEDOLL_ARBOLIVA_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyArbolivaBlockEntity> GIGANTIC_POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticBlastoiseBlockEntity> GIGANTIC_POKEDOLL_BLASTOISE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyBlastoiseBlockEntity> GIGANTIC_POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticBulbasaurBlockEntity> GIGANTIC_POKEDOLL_BULBASAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticBulbasaurPosedBlockEntity> GIGANTIC_POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyBulbasaurBlockEntity> GIGANTIC_POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyBulbasaurPosedBlockEntity> GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticCalyrexBlockEntity> GIGANTIC_POKEDOLL_CALYREX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticCalyrexAnimatedBlockEntity> GIGANTIC_POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyCalyrexBlockEntity> GIGANTIC_POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyCalyrexAnimatedBlockEntity> GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticCharmanderBlockEntity> GIGANTIC_POKEDOLL_CHARMANDER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyCharmanderBlockEntity> GIGANTIC_POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY;
-
-	public static BlockEntityType<PokedollGiganticDollivBlockEntity> GIGANTIC_POKEDOLL_DOLLIV_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyDollivBlockEntity> GIGANTIC_POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY;
+	public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, Pokeblocks.MOD_ID);
 
-	public static BlockEntityType<PokedollGiganticFlaaffyBlockEntity> GIGANTIC_POKEDOLL_FLAAFFY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyFlaaffyBlockEntity> GIGANTIC_POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCalyrexBlockEntity>> POKEDOLL_CALYREX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CALYREX, () -> BlockEntityType.Builder.of(PokedollCalyrexBlockEntity::new, ModBlocks.POKEDOLL_CALYREX.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticFurretBlockEntity> GIGANTIC_POKEDOLL_FURRET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyFurretBlockEntity> GIGANTIC_POKEDOLL_SHINY_FURRET_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCalyrexBlockEntity>> POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CALYREX, () -> BlockEntityType.Builder.of(PokedollShinyCalyrexBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CALYREX.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticHappinyBlockEntity> GIGANTIC_POKEDOLL_HAPPINY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyHappinyBlockEntity> GIGANTIC_POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCalyrexAnimatedBlockEntity>> POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CALYREX_ANIMATED, () -> BlockEntityType.Builder.of(PokedollCalyrexAnimatedBlockEntity::new, ModBlocks.POKEDOLL_CALYREX_ANIMATED.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticIvysaurBlockEntity> GIGANTIC_POKEDOLL_IVYSAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyIvysaurBlockEntity> GIGANTIC_POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCalyrexAnimatedBlockEntity>> POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CALYREX_ANIMATED, () -> BlockEntityType.Builder.of(PokedollShinyCalyrexAnimatedBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CALYREX_ANIMATED.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticLickitungBlockEntity> GIGANTIC_POKEDOLL_LICKITUNG_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyLickitungBlockEntity> GIGANTIC_POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollBulbasaurBlockEntity>> POKEDOLL_BULBASAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_BULBASAUR, () -> BlockEntityType.Builder.of(PokedollBulbasaurBlockEntity::new, ModBlocks.POKEDOLL_BULBASAUR.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticMareepBlockEntity> GIGANTIC_POKEDOLL_MAREEP_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyMareepBlockEntity> GIGANTIC_POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyBulbasaurBlockEntity>> POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_BULBASAUR, () -> BlockEntityType.Builder.of(PokedollShinyBulbasaurBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BULBASAUR.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticMunchlaxBlockEntity> GIGANTIC_POKEDOLL_MUNCHLAX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyMunchlaxBlockEntity> GIGANTIC_POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollBulbasaurPosedBlockEntity>> POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_BULBASAUR_POSED, () -> BlockEntityType.Builder.of(PokedollBulbasaurPosedBlockEntity::new, ModBlocks.POKEDOLL_BULBASAUR_POSED.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticQuagsireBlockEntity> GIGANTIC_POKEDOLL_QUAGSIRE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyQuagsireBlockEntity> GIGANTIC_POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyBulbasaurPosedBlockEntity>> POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_BULBASAUR_POSED, () -> BlockEntityType.Builder.of(PokedollShinyBulbasaurPosedBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BULBASAUR_POSED.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticRabscaBlockEntity> GIGANTIC_POKEDOLL_RABSCA_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyRabscaBlockEntity> GIGANTIC_POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSquirtleBlockEntity>> POKEDOLL_SQUIRTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SQUIRTLE, () -> BlockEntityType.Builder.of(PokedollSquirtleBlockEntity::new, ModBlocks.POKEDOLL_SQUIRTLE.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticRellorBlockEntity> GIGANTIC_POKEDOLL_RELLOR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyRellorBlockEntity> GIGANTIC_POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySquirtleBlockEntity>> POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SQUIRTLE, () -> BlockEntityType.Builder.of(PokedollShinySquirtleBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SQUIRTLE.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSableyeBlockEntity> GIGANTIC_POKEDOLL_SABLEYE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySableyeBlockEntity> GIGANTIC_POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCharmanderBlockEntity>> POKEDOLL_CHARMANDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CHARMANDER, () -> BlockEntityType.Builder.of(PokedollCharmanderBlockEntity::new, ModBlocks.POKEDOLL_CHARMANDER.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSentretBlockEntity> GIGANTIC_POKEDOLL_SENTRET_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySentretBlockEntity> GIGANTIC_POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCharmanderBlockEntity>> POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CHARMANDER, () -> BlockEntityType.Builder.of(PokedollShinyCharmanderBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CHARMANDER.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSmolivBlockEntity> GIGANTIC_POKEDOLL_SMOLIV_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySmolivBlockEntity> GIGANTIC_POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollLickitungBlockEntity>> POKEDOLL_LICKITUNG_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_LICKITUNG, () -> BlockEntityType.Builder.of(PokedollLickitungBlockEntity::new, ModBlocks.POKEDOLL_LICKITUNG.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSnorlaxBlockEntity> GIGANTIC_POKEDOLL_SNORLAX_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySnorlaxBlockEntity> GIGANTIC_POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyLickitungBlockEntity>> POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_LICKITUNG, () -> BlockEntityType.Builder.of(PokedollShinyLickitungBlockEntity::new, ModBlocks.POKEDOLL_SHINY_LICKITUNG.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSquirtleBlockEntity> GIGANTIC_POKEDOLL_SQUIRTLE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySquirtleBlockEntity> GIGANTIC_POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMareepBlockEntity>> POKEDOLL_MAREEP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_MAREEP, () -> BlockEntityType.Builder.of(PokedollMareepBlockEntity::new, ModBlocks.POKEDOLL_MAREEP.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSwinubBlockEntity> GIGANTIC_POKEDOLL_SWINUB_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySwinubBlockEntity> GIGANTIC_POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyMareepBlockEntity>> POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_MAREEP, () -> BlockEntityType.Builder.of(PokedollShinyMareepBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MAREEP.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticVenusaurBlockEntity> GIGANTIC_POKEDOLL_VENUSAUR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyVenusaurBlockEntity> GIGANTIC_POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollFlaaffyBlockEntity>> POKEDOLL_FLAAFFY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_FLAAFFY, () -> BlockEntityType.Builder.of(PokedollFlaaffyBlockEntity::new, ModBlocks.POKEDOLL_FLAAFFY.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticWartortleBlockEntity> GIGANTIC_POKEDOLL_WARTORTLE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyWartortleBlockEntity> GIGANTIC_POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyFlaaffyBlockEntity>> POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_FLAAFFY, () -> BlockEntityType.Builder.of(PokedollShinyFlaaffyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FLAAFFY.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticWashingMachineBlockEntity> GIGANTIC_POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSmolivBlockEntity>> POKEDOLL_SMOLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SMOLIV, () -> BlockEntityType.Builder.of(PokedollSmolivBlockEntity::new, ModBlocks.POKEDOLL_SMOLIV.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticWooperBlockEntity> GIGANTIC_POKEDOLL_WOOPER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyWooperBlockEntity> GIGANTIC_POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySmolivBlockEntity>> POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SMOLIV, () -> BlockEntityType.Builder.of(PokedollShinySmolivBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SMOLIV.get()).build(null));
 
-	public static BlockEntityType<PokedollGastlyBlockEntity> POKEDOLL_GASTLY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyGastlyBlockEntity> POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollDollivBlockEntity>> POKEDOLL_DOLLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_DOLLIV, () -> BlockEntityType.Builder.of(PokedollDollivBlockEntity::new, ModBlocks.POKEDOLL_DOLLIV.get()).build(null));
 
-	public static BlockEntityType<PokedollGengarBlockEntity> POKEDOLL_GENGAR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyGengarBlockEntity> POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollDrifloonBlockEntity> POKEDOLL_DRIFLOON_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyDrifloonBlockEntity> POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyDollivBlockEntity>> POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_DOLLIV, () -> BlockEntityType.Builder.of(PokedollShinyDollivBlockEntity::new, ModBlocks.POKEDOLL_SHINY_DOLLIV.get()).build(null));
 
-	public static BlockEntityType<PokedollRookideeBlockEntity> POKEDOLL_ROOKIDEE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyRookideeBlockEntity> POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollArbolivaBlockEntity>> POKEDOLL_ARBOLIVA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_ARBOLIVA, () -> BlockEntityType.Builder.of(PokedollArbolivaBlockEntity::new, ModBlocks.POKEDOLL_ARBOLIVA.get()).build(null));
 
-	public static BlockEntityType<PokedollCorvisquireBlockEntity> POKEDOLL_CORVISQUIRE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyCorvisquireBlockEntity> POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyArbolivaBlockEntity>> POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_ARBOLIVA, () -> BlockEntityType.Builder.of(PokedollShinyArbolivaBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ARBOLIVA.get()).build(null));
 
-	public static BlockEntityType<PokedollCorviknightBlockEntity> POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyCorviknightBlockEntity> POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollWashingMachineBlockEntity>> POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_WASHING_MACHINE, () -> BlockEntityType.Builder.of(PokedollWashingMachineBlockEntity::new, ModBlocks.POKEDOLL_WASHING_MACHINE.get()).build(null));
 
-	public static BlockEntityType<PokedollStonjournerBlockEntity> POKEDOLL_STONJOURNER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyStonjournerBlockEntity> POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSnorlaxBlockEntity>> POKEDOLL_SNORLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SNORLAX, () -> BlockEntityType.Builder.of(PokedollSnorlaxBlockEntity::new, ModBlocks.POKEDOLL_SNORLAX.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticCorviknightBlockEntity> GIGANTIC_POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyCorviknightBlockEntity> GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySnorlaxBlockEntity>> POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SNORLAX, () -> BlockEntityType.Builder.of(PokedollShinySnorlaxBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SNORLAX.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticCorvisquireBlockEntity> GIGANTIC_POKEDOLL_CORVISQUIRE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyCorvisquireBlockEntity> GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollAmpharosBlockEntity>> POKEDOLL_AMPHAROS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_AMPHAROS, () -> BlockEntityType.Builder.of(PokedollAmpharosBlockEntity::new, ModBlocks.POKEDOLL_AMPHAROS.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticDrifloonBlockEntity> GIGANTIC_POKEDOLL_DRIFLOON_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyDrifloonBlockEntity> GIGANTIC_POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyAmpharosBlockEntity>> POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_AMPHAROS, () -> BlockEntityType.Builder.of(PokedollShinyAmpharosBlockEntity::new, ModBlocks.POKEDOLL_SHINY_AMPHAROS.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticGastlyBlockEntity> GIGANTIC_POKEDOLL_GASTLY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyGastlyBlockEntity> GIGANTIC_POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSentretBlockEntity>> POKEDOLL_SENTRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SENTRET, () -> BlockEntityType.Builder.of(PokedollSentretBlockEntity::new, ModBlocks.POKEDOLL_SENTRET.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticGengarBlockEntity> GIGANTIC_POKEDOLL_GENGAR_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyGengarBlockEntity> GIGANTIC_POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySentretBlockEntity>> POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SENTRET, () -> BlockEntityType.Builder.of(PokedollShinySentretBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SENTRET.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticRookideeBlockEntity> GIGANTIC_POKEDOLL_ROOKIDEE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyRookideeBlockEntity> GIGANTIC_POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollFurretBlockEntity>> POKEDOLL_FURRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_FURRET, () -> BlockEntityType.Builder.of(PokedollFurretBlockEntity::new, ModBlocks.POKEDOLL_FURRET.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticStonjournerBlockEntity> GIGANTIC_POKEDOLL_STONJOURNER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyStonjournerBlockEntity> GIGANTIC_POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyFurretBlockEntity>> POKEDOLL_SHINY_FURRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_FURRET, () -> BlockEntityType.Builder.of(PokedollShinyFurretBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FURRET.get()).build(null));
 
-	public static BlockEntityType<PokedollEeveeBlockEntity> POKEDOLL_EEVEE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyEeveeBlockEntity> POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollApplinBasketBlockEntity>> POKEDOLL_APPLIN_BASKET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.APPLIN_BASKET, () -> BlockEntityType.Builder.of(PokedollApplinBasketBlockEntity::new, ModBlocks.POKEDOLL_APPLIN_BASKET.get()).build(null));
 
-	public static BlockEntityType<PokedollSandygastBlockEntity> POKEDOLL_SANDYGAST_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinySandygastBlockEntity> POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyApplinBasketBlockEntity>> POKEDOLL_SHINY_APPLIN_BASKET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.SHINY_APPLIN_BASKET, () -> BlockEntityType.Builder.of(PokedollShinyApplinBasketBlockEntity::new, ModBlocks.POKEDOLL_SHINY_APPLIN_BASKET.get()).build(null));
 
-	public static BlockEntityType<PokedollPalossandBlockEntity> POKEDOLL_PALOSSAND_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyPalossandBlockEntity> POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMunchlaxBlockEntity>> POKEDOLL_MUNCHLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_MUNCHLAX, () -> BlockEntityType.Builder.of(PokedollMunchlaxBlockEntity::new, ModBlocks.POKEDOLL_MUNCHLAX.get()).build(null));
 
-	public static BlockEntityType<PokedollGholdengoBlockEntity> POKEDOLL_GHOLDENGO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyGholdengoBlockEntity> POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollNetheriteGholdengoBlockEntity> POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyNetheriteGholdengoBlockEntity> POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyMunchlaxBlockEntity>> POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_MUNCHLAX, () -> BlockEntityType.Builder.of(PokedollShinyMunchlaxBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MUNCHLAX.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticEeveeBlockEntity> GIGANTIC_POKEDOLL_EEVEE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyEeveeBlockEntity> GIGANTIC_POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollRabscaBlockEntity>> POKEDOLL_RABSCA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_RABSCA, () -> BlockEntityType.Builder.of(PokedollRabscaBlockEntity::new, ModBlocks.POKEDOLL_RABSCA.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticGholdengoBlockEntity> GIGANTIC_POKEDOLL_GHOLDENGO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyGholdengoBlockEntity> GIGANTIC_POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticNetheriteGholdengoBlockEntity> GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyNetheriteGholdengoBlockEntity> GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyRabscaBlockEntity>> POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_RABSCA, () -> BlockEntityType.Builder.of(PokedollShinyRabscaBlockEntity::new, ModBlocks.POKEDOLL_SHINY_RABSCA.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticPalossandBlockEntity> GIGANTIC_POKEDOLL_PALOSSAND_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyPalossandBlockEntity> GIGANTIC_POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollRellorBlockEntity>> POKEDOLL_RELLOR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_RELLOR, () -> BlockEntityType.Builder.of(PokedollRellorBlockEntity::new, ModBlocks.POKEDOLL_RELLOR.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticSandygastBlockEntity> GIGANTIC_POKEDOLL_SANDYGAST_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySandygastBlockEntity> GIGANTIC_POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyRellorBlockEntity>> POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_RELLOR, () -> BlockEntityType.Builder.of(PokedollShinyRellorBlockEntity::new, ModBlocks.POKEDOLL_SHINY_RELLOR.get()).build(null));
 
-	public static BlockEntityType<PokedollShellderBlockEntity> POKEDOLL_SHELLDER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyShellderBlockEntity> POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollWartortleBlockEntity>> POKEDOLL_WARTORTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_WARTORTLE, () -> BlockEntityType.Builder.of(PokedollWartortleBlockEntity::new, ModBlocks.POKEDOLL_WARTORTLE.get()).build(null));
 
-	public static BlockEntityType<PokedollCloysterBlockEntity> POKEDOLL_CLOYSTER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyCloysterBlockEntity> POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyWartortleBlockEntity>> POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_WARTORTLE, () -> BlockEntityType.Builder.of(PokedollShinyWartortleBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WARTORTLE.get()).build(null));
 
-	public static BlockEntityType<PokedollWailmerBlockEntity> POKEDOLL_WAILMER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyWailmerBlockEntity> POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSableyeBlockEntity>> POKEDOLL_SABLEYE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SABLEYE, () -> BlockEntityType.Builder.of(PokedollSableyeBlockEntity::new, ModBlocks.POKEDOLL_SABLEYE.get()).build(null));
 
-	public static BlockEntityType<PokedollWailordBlockEntity> POKEDOLL_WAILORD_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyWailordBlockEntity> POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySableyeBlockEntity>> POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SABLEYE, () -> BlockEntityType.Builder.of(PokedollShinySableyeBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SABLEYE.get()).build(null));
 
-	public static BlockEntityType<PokedollTropiusBlockEntity> POKEDOLL_TROPIUS_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyTropiusBlockEntity> POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollAbsolBlockEntity>> POKEDOLL_ABSOL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_ABSOL, () -> BlockEntityType.Builder.of(PokedollAbsolBlockEntity::new, ModBlocks.POKEDOLL_ABSOL.get()).build(null));
 
-	public static BlockEntityType<PokedollKyogreBlockEntity> POKEDOLL_KYOGRE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyKyogreBlockEntity> POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyAbsolBlockEntity>> POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_ABSOL, () -> BlockEntityType.Builder.of(PokedollShinyAbsolBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ABSOL.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticCloysterBlockEntity> GIGANTIC_POKEDOLL_CLOYSTER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyCloysterBlockEntity> GIGANTIC_POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollHappinyBlockEntity>> POKEDOLL_HAPPINY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_HAPPINY, () -> BlockEntityType.Builder.of(PokedollHappinyBlockEntity::new, ModBlocks.POKEDOLL_HAPPINY.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticKyogreBlockEntity> GIGANTIC_POKEDOLL_KYOGRE_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyKyogreBlockEntity> GIGANTIC_POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyHappinyBlockEntity>> POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_HAPPINY, () -> BlockEntityType.Builder.of(PokedollShinyHappinyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_HAPPINY.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticShellderBlockEntity> GIGANTIC_POKEDOLL_SHELLDER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyShellderBlockEntity> GIGANTIC_POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollIvysaurBlockEntity>> POKEDOLL_IVYSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_IVYSAUR, () -> BlockEntityType.Builder.of(PokedollIvysaurBlockEntity::new, ModBlocks.POKEDOLL_IVYSAUR.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticTropiusBlockEntity> GIGANTIC_POKEDOLL_TROPIUS_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyTropiusBlockEntity> GIGANTIC_POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyIvysaurBlockEntity>> POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_IVYSAUR, () -> BlockEntityType.Builder.of(PokedollShinyIvysaurBlockEntity::new, ModBlocks.POKEDOLL_SHINY_IVYSAUR.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticWailmerBlockEntity> GIGANTIC_POKEDOLL_WAILMER_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyWailmerBlockEntity> GIGANTIC_POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollVenusaurBlockEntity>> POKEDOLL_VENUSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_VENUSAUR, () -> BlockEntityType.Builder.of(PokedollVenusaurBlockEntity::new, ModBlocks.POKEDOLL_VENUSAUR.get()).build(null));
 
-	public static BlockEntityType<PokedollGiganticWailordBlockEntity> GIGANTIC_POKEDOLL_WAILORD_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyWailordBlockEntity> GIGANTIC_POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollPhantumpBlockEntity> POKEDOLL_PHANTUMP_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyPhantumpBlockEntity> POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollPumpkabooBlockEntity> POKEDOLL_PUMPKABOO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyPumpkabooBlockEntity> POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollTrevenantBlockEntity> POKEDOLL_TREVENANT_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyTrevenantBlockEntity> POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollMarshadowBlockEntity> POKEDOLL_MARSHADOW_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyMarshadowBlockEntity> POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollMarshadowZenithBlockEntity> POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollShinyMarshadowZenithBlockEntity> POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyVenusaurBlockEntity>> POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_VENUSAUR, () -> BlockEntityType.Builder.of(PokedollShinyVenusaurBlockEntity::new, ModBlocks.POKEDOLL_SHINY_VENUSAUR.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticMarshadowBlockEntity> GIGANTIC_POKEDOLL_MARSHADOW_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyMarshadowBlockEntity> GIGANTIC_POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollAiruhseaFigurineBlockEntity>> POKEDOLL_AIRUHSEA_FIGURINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.AIRUHSEA_FIGURINE, () -> BlockEntityType.Builder.of(PokedollAiruhseaFigurineBlockEntity::new, ModBlocks.POKEDOLL_AIRUHSEA_FIGURINE.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticPhantumpBlockEntity> GIGANTIC_POKEDOLL_PHANTUMP_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyPhantumpBlockEntity> GIGANTIC_POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollDamorgoFigurineBlockEntity>> POKEDOLL_DAMORGO_FIGURINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.DAMORGO_FIGURINE, () -> BlockEntityType.Builder.of(PokedollDamorgoFigurineBlockEntity::new, ModBlocks.POKEDOLL_DAMORGO_FIGURINE.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticPumpkabooBlockEntity> GIGANTIC_POKEDOLL_PUMPKABOO_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyPumpkabooBlockEntity> GIGANTIC_POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticMarshadowZenithBlockEntity> GIGANTIC_POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyMarshadowZenithBlockEntity> GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollDoncheadleFigurineBlockEntity>> POKEDOLL_DONCHEADLE_FIGURINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.DONCHEADLE_FIGURINE, () -> BlockEntityType.Builder.of(PokedollDoncheadleFigurineBlockEntity::new, ModBlocks.POKEDOLL_DONCHEADLE_FIGURINE.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticTrevenantBlockEntity> GIGANTIC_POKEDOLL_TREVENANT_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyTrevenantBlockEntity> GIGANTIC_POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMagikarpFishbowlBlockEntity>> POKEDOLL_MAGIKARP_FISHBOWL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.MAGIKARP_FISHBOWL, () -> BlockEntityType.Builder.of(PokedollMagikarpFishbowlBlockEntity::new, ModBlocks.POKEDOLL_MAGIKARP_FISHBOWL.get()).build(null));
 
-    public static BlockEntityType<PokedollBellossomBlockEntity> POKEDOLL_BELLOSSOM_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyBellossomBlockEntity> POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyMagikarpFishbowlBlockEntity>> POKEDOLL_SHINY_MAGIKARP_FISHBOWL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.SHINY_MAGIKARP_FISHBOWL, () -> BlockEntityType.Builder.of(PokedollShinyMagikarpFishbowlBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MAGIKARP_FISHBOWL.get()).build(null));
 
-    public static BlockEntityType<PokedollRowletBlockEntity> POKEDOLL_ROWLET_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyRowletBlockEntity> POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollPokemonTrophyBlockEntity>> POKEDOLL_POKEMON_TROPHY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEMON_TROPHY, () -> BlockEntityType.Builder.of(PokedollPokemonTrophyBlockEntity::new, ModBlocks.POKEDOLL_POKEMON_TROPHY.get()).build(null));
 
-    public static BlockEntityType<PokedollMimikyuBlockEntity> POKEDOLL_MIMIKYU_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyMimikyuBlockEntity> POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollBlastoiseBlockEntity>> POKEDOLL_BLASTOISE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_BLASTOISE, () -> BlockEntityType.Builder.of(PokedollBlastoiseBlockEntity::new, ModBlocks.POKEDOLL_BLASTOISE.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticBellossomBlockEntity> GIGANTIC_POKEDOLL_BELLOSSOM_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyBellossomBlockEntity> GIGANTIC_POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyBlastoiseBlockEntity>> POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_BLASTOISE, () -> BlockEntityType.Builder.of(PokedollShinyBlastoiseBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BLASTOISE.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticMimikyuBlockEntity> GIGANTIC_POKEDOLL_MIMIKYU_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyMimikyuBlockEntity> GIGANTIC_POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSwinubBlockEntity>> POKEDOLL_SWINUB_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SWINUB, () -> BlockEntityType.Builder.of(PokedollSwinubBlockEntity::new, ModBlocks.POKEDOLL_SWINUB.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticRowletBlockEntity> GIGANTIC_POKEDOLL_ROWLET_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyRowletBlockEntity> GIGANTIC_POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySwinubBlockEntity>> POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SWINUB, () -> BlockEntityType.Builder.of(PokedollShinySwinubBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SWINUB.get()).build(null));
 
-    public static BlockEntityType<PokedollPiloswineBlockEntity> POKEDOLL_PILOSWINE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyPiloswineBlockEntity> POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollWooperBlockEntity>> POKEDOLL_WOOPER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_WOOPER, () -> BlockEntityType.Builder.of(PokedollWooperBlockEntity::new, ModBlocks.POKEDOLL_WOOPER.get()).build(null));
 
-    public static BlockEntityType<PokedollCubchooBlockEntity> POKEDOLL_CUBCHOO_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyCubchooBlockEntity> POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyWooperBlockEntity>> POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_WOOPER, () -> BlockEntityType.Builder.of(PokedollShinyWooperBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WOOPER.get()).build(null));
 
-    public static BlockEntityType<PokedollBearticBlockEntity> POKEDOLL_BEARTIC_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyBearticBlockEntity> POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollQuagsireBlockEntity>> POKEDOLL_QUAGSIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_QUAGSIRE, () -> BlockEntityType.Builder.of(PokedollQuagsireBlockEntity::new, ModBlocks.POKEDOLL_QUAGSIRE.get()).build(null));
 
-    public static BlockEntityType<PokedollEiscueBlockEntity> POKEDOLL_EISCUE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyEiscueBlockEntity> POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyQuagsireBlockEntity>> POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_QUAGSIRE, () -> BlockEntityType.Builder.of(PokedollShinyQuagsireBlockEntity::new, ModBlocks.POKEDOLL_SHINY_QUAGSIRE.get()).build(null));
 
-    public static BlockEntityType<PokedollNoiceBlockEntity> POKEDOLL_EISCUE_NOICE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyNoiceBlockEntity> POKEDOLL_SHINY_EISCUE_NOICE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticAbsolBlockEntity>> GIGANTIC_POKEDOLL_ABSOL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_ABSOL, () -> BlockEntityType.Builder.of(PokedollGiganticAbsolBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ABSOL.get()).build(null));
 
-    public static BlockEntityType<PokedollCetoddleBlockEntity> POKEDOLL_CETODDLE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyCetoddleBlockEntity> POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyAbsolBlockEntity>> GIGANTIC_POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_ABSOL, () -> BlockEntityType.Builder.of(PokedollGiganticShinyAbsolBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ABSOL.get()).build(null));
 
-    public static BlockEntityType<PokedollLuvdiscCushionBlockEntity> POKEDOLL_LUVDISC_CUSHION_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticAmpharosBlockEntity>> GIGANTIC_POKEDOLL_AMPHAROS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_AMPHAROS, () -> BlockEntityType.Builder.of(PokedollGiganticAmpharosBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_AMPHAROS.get()).build(null));
 
-    public static BlockEntityType<PokedollDelibirdBlockEntity> POKEDOLL_DELIBIRD_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyDelibirdBlockEntity> POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyAmpharosBlockEntity>> GIGANTIC_POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_AMPHAROS, () -> BlockEntityType.Builder.of(PokedollGiganticShinyAmpharosBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_AMPHAROS.get()).build(null));
 
-    public static BlockEntityType<PokedollTreeckoBlockEntity> POKEDOLL_TREECKO_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyTreeckoBlockEntity> POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticArbolivaBlockEntity>> GIGANTIC_POKEDOLL_ARBOLIVA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_ARBOLIVA, () -> BlockEntityType.Builder.of(PokedollGiganticArbolivaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ARBOLIVA.get()).build(null));
 
-    public static BlockEntityType<PokedollSnoruntBlockEntity> POKEDOLL_SNORUNT_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinySnoruntBlockEntity> POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyArbolivaBlockEntity>> GIGANTIC_POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_ARBOLIVA, () -> BlockEntityType.Builder.of(PokedollGiganticShinyArbolivaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ARBOLIVA.get()).build(null));
 
-    public static BlockEntityType<PokedollGlalieBlockEntity> POKEDOLL_GLALIE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyGlalieBlockEntity> POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticBlastoiseBlockEntity>> GIGANTIC_POKEDOLL_BLASTOISE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_BLASTOISE, () -> BlockEntityType.Builder.of(PokedollGiganticBlastoiseBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BLASTOISE.get()).build(null));
 
-    public static BlockEntityType<PokedollSphealBlockEntity> POKEDOLL_SPHEAL_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinySphealBlockEntity> POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyBlastoiseBlockEntity>> GIGANTIC_POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_BLASTOISE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyBlastoiseBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BLASTOISE.get()).build(null));
 
-    public static BlockEntityType<PokedollLuvdiscBlockEntity> POKEDOLL_LUVDISC_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyLuvdiscBlockEntity> POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticBulbasaurBlockEntity>> GIGANTIC_POKEDOLL_BULBASAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_BULBASAUR, () -> BlockEntityType.Builder.of(PokedollGiganticBulbasaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BULBASAUR.get()).build(null));
 
-    public static BlockEntityType<PokedollRioluBlockEntity> POKEDOLL_RIOLU_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyRioluBlockEntity> POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticBulbasaurPosedBlockEntity>> GIGANTIC_POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_BULBASAUR_POSED, () -> BlockEntityType.Builder.of(PokedollGiganticBulbasaurPosedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BULBASAUR_POSED.get()).build(null));
 
-    public static BlockEntityType<PokedollFroslassBlockEntity> POKEDOLL_FROSLASS_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyFroslassBlockEntity> POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyBulbasaurBlockEntity>> GIGANTIC_POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_BULBASAUR, () -> BlockEntityType.Builder.of(PokedollGiganticShinyBulbasaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BULBASAUR.get()).build(null));
 
-    public static BlockEntityType<PokedollFrigibaxBlockEntity> POKEDOLL_FRIGIBAX_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyFrigibaxBlockEntity> POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyBulbasaurPosedBlockEntity>> GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED, () -> BlockEntityType.Builder.of(PokedollGiganticShinyBulbasaurPosedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED.get()).build(null));
 
-    public static BlockEntityType<PokedollAnimatedCubchooBlockEntity> POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinyAnimatedCubchooBlockEntity> POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCalyrexBlockEntity>> GIGANTIC_POKEDOLL_CALYREX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CALYREX, () -> BlockEntityType.Builder.of(PokedollGiganticCalyrexBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CALYREX.get()).build(null));
 
-    public static BlockEntityType<PokedollSnoruntFamilyBlockEntity> POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollShinySnoruntFamilyBlockEntity> POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCalyrexBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CALYREX, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCalyrexBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CALYREX.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticBearticBlockEntity> GIGANTIC_POKEDOLL_BEARTIC_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyBearticBlockEntity> GIGANTIC_POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCalyrexAnimatedBlockEntity>> GIGANTIC_POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CALYREX_ANIMATED, () -> BlockEntityType.Builder.of(PokedollGiganticCalyrexAnimatedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CALYREX_ANIMATED.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticCetoddleBlockEntity> GIGANTIC_POKEDOLL_CETODDLE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyCetoddleBlockEntity> GIGANTIC_POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCalyrexAnimatedBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCalyrexAnimatedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticCubchooBlockEntity> GIGANTIC_POKEDOLL_CUBCHOO_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyCubchooBlockEntity> GIGANTIC_POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticAnimatedCubchooBlockEntity> GIGANTIC_POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinyAnimatedCubchooBlockEntity> GIGANTIC_POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCharmanderBlockEntity>> GIGANTIC_POKEDOLL_CHARMANDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CHARMANDER, () -> BlockEntityType.Builder.of(PokedollGiganticCharmanderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CHARMANDER.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticDelibirdBlockEntity> GIGANTIC_POKEDOLL_DELIBIRD_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyDelibirdBlockEntity> GIGANTIC_POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCharmanderBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CHARMANDER, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCharmanderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CHARMANDER.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticEiscueBlockEntity> GIGANTIC_POKEDOLL_EISCUE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyEiscueBlockEntity> GIGANTIC_POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticDollivBlockEntity>> GIGANTIC_POKEDOLL_DOLLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_DOLLIV, () -> BlockEntityType.Builder.of(PokedollGiganticDollivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_DOLLIV.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticFrigibaxBlockEntity> GIGANTIC_POKEDOLL_FRIGIBAX_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyFrigibaxBlockEntity> GIGANTIC_POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyDollivBlockEntity>> GIGANTIC_POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_DOLLIV, () -> BlockEntityType.Builder.of(PokedollGiganticShinyDollivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_DOLLIV.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticFroslassBlockEntity> GIGANTIC_POKEDOLL_FROSLASS_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyFroslassBlockEntity> GIGANTIC_POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticFlaaffyBlockEntity>> GIGANTIC_POKEDOLL_FLAAFFY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_FLAAFFY, () -> BlockEntityType.Builder.of(PokedollGiganticFlaaffyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FLAAFFY.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticGlalieBlockEntity> GIGANTIC_POKEDOLL_GLALIE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyGlalieBlockEntity> GIGANTIC_POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyFlaaffyBlockEntity>> GIGANTIC_POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_FLAAFFY, () -> BlockEntityType.Builder.of(PokedollGiganticShinyFlaaffyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FLAAFFY.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticHeadpileBlockEntity> GIGANTIC_EISCUE_HEAD_PILE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyHeadpileBlockEntity> GIGANTIC_SHINY_EISCUE_HEAD_PILE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticFurretBlockEntity>> GIGANTIC_POKEDOLL_FURRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_FURRET, () -> BlockEntityType.Builder.of(PokedollGiganticFurretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FURRET.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticLuvdiscBlockEntity> GIGANTIC_POKEDOLL_LUVDISC_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyLuvdiscBlockEntity> GIGANTIC_POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyFurretBlockEntity>> GIGANTIC_POKEDOLL_SHINY_FURRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_FURRET, () -> BlockEntityType.Builder.of(PokedollGiganticShinyFurretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FURRET.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticNoiceBlockEntity> GIGANTIC_POKEDOLL_NOICE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyNoiceBlockEntity> GIGANTIC_POKEDOLL_SHINY_NOICE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticHappinyBlockEntity>> GIGANTIC_POKEDOLL_HAPPINY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_HAPPINY, () -> BlockEntityType.Builder.of(PokedollGiganticHappinyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_HAPPINY.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticPiloswineBlockEntity> GIGANTIC_POKEDOLL_PILOSWINE_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyPiloswineBlockEntity> GIGANTIC_POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyHappinyBlockEntity>> GIGANTIC_POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_HAPPINY, () -> BlockEntityType.Builder.of(PokedollGiganticShinyHappinyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_HAPPINY.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticRioluBlockEntity> GIGANTIC_POKEDOLL_RIOLU_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyRioluBlockEntity> GIGANTIC_POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticIvysaurBlockEntity>> GIGANTIC_POKEDOLL_IVYSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_IVYSAUR, () -> BlockEntityType.Builder.of(PokedollGiganticIvysaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_IVYSAUR.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticSnoruntBlockEntity> GIGANTIC_POKEDOLL_SNORUNT_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinySnoruntBlockEntity> GIGANTIC_POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticSnoruntFamilyBlockEntity> GIGANTIC_POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY;
-	public static BlockEntityType<PokedollGiganticShinySnoruntFamilyBlockEntity> GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyIvysaurBlockEntity>> GIGANTIC_POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_IVYSAUR, () -> BlockEntityType.Builder.of(PokedollGiganticShinyIvysaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_IVYSAUR.get()).build(null));
 
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticLickitungBlockEntity>> GIGANTIC_POKEDOLL_LICKITUNG_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_LICKITUNG, () -> BlockEntityType.Builder.of(PokedollGiganticLickitungBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_LICKITUNG.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticSphealBlockEntity> GIGANTIC_POKEDOLL_SPHEAL_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinySphealBlockEntity> GIGANTIC_POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyLickitungBlockEntity>> GIGANTIC_POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_LICKITUNG, () -> BlockEntityType.Builder.of(PokedollGiganticShinyLickitungBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_LICKITUNG.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticTreeckoBlockEntity> GIGANTIC_POKEDOLL_TREECKO_BLOCK_ENTITY;
-    public static BlockEntityType<PokedollGiganticShinyTreeckoBlockEntity> GIGANTIC_POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticMareepBlockEntity>> GIGANTIC_POKEDOLL_MAREEP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_MAREEP, () -> BlockEntityType.Builder.of(PokedollGiganticMareepBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MAREEP.get()).build(null));
 
-    public static BlockEntityType<PokedollSkibidiMewletBlockEntity> POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyMareepBlockEntity>> GIGANTIC_POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_MAREEP, () -> BlockEntityType.Builder.of(PokedollGiganticShinyMareepBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MAREEP.get()).build(null));
 
-    public static BlockEntityType<PokedollGiganticSkibidiMewletBlockEntity> GIGANTIC_POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticMunchlaxBlockEntity>> GIGANTIC_POKEDOLL_MUNCHLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_MUNCHLAX, () -> BlockEntityType.Builder.of(PokedollGiganticMunchlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MUNCHLAX.get()).build(null));
 
-    public static BlockEntityType<EiscueHeadpileBlockEntity> EISCUE_HEAD_PILE_BLOCK_ENTITY;
-    public static BlockEntityType<EiscueShinyHeadpileBlockEntity> EISCUE_SHINY_HEAD_PILE_BLOCK_ENTITY;
-	public static BlockEntityType<A09RobertFigurineBlockEntity> A09ROBERT_FIGURINE_BLOCK_ENTITY;
-	public static BlockEntityType<RedCommunismFigurineBlockEntity> RED_COMMUNISM_FIGURINE_BLOCK_ENTITY;
-	public static BlockEntityType<Tropsic0FigurineBlockEntity> TROPSIC0_FIGURINE_BLOCK_ENTITY;
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyMunchlaxBlockEntity>> GIGANTIC_POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_MUNCHLAX, () -> BlockEntityType.Builder.of(PokedollGiganticShinyMunchlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MUNCHLAX.get()).build(null));
 
-	public static void registerAllBlockEntities() {
-		POKEDOLL_CALYREX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CALYREX),
-				FabricBlockEntityTypeBuilder.create(PokedollCalyrexBlockEntity::new, ModBlocks.POKEDOLL_CALYREX),
-				PokedollCalyrexBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticQuagsireBlockEntity>> GIGANTIC_POKEDOLL_QUAGSIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_QUAGSIRE, () -> BlockEntityType.Builder.of(PokedollGiganticQuagsireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_QUAGSIRE.get()).build(null));
 
-		POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CALYREX),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyCalyrexBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CALYREX),
-				PokedollShinyCalyrexBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyQuagsireBlockEntity>> GIGANTIC_POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_QUAGSIRE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyQuagsireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_QUAGSIRE.get()).build(null));
 
-		POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CALYREX_ANIMATED),
-				FabricBlockEntityTypeBuilder.create(PokedollCalyrexAnimatedBlockEntity::new, ModBlocks.POKEDOLL_CALYREX_ANIMATED),
-				PokedollCalyrexAnimatedBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticRabscaBlockEntity>> GIGANTIC_POKEDOLL_RABSCA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_RABSCA, () -> BlockEntityType.Builder.of(PokedollGiganticRabscaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_RABSCA.get()).build(null));
 
-		POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CALYREX_ANIMATED),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyCalyrexAnimatedBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CALYREX_ANIMATED),
-				PokedollShinyCalyrexAnimatedBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyRabscaBlockEntity>> GIGANTIC_POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_RABSCA, () -> BlockEntityType.Builder.of(PokedollGiganticShinyRabscaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_RABSCA.get()).build(null));
 
-		POKEDOLL_BULBASAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_BULBASAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollBulbasaurBlockEntity::new, ModBlocks.POKEDOLL_BULBASAUR),
-				PokedollBulbasaurBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticRellorBlockEntity>> GIGANTIC_POKEDOLL_RELLOR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_RELLOR, () -> BlockEntityType.Builder.of(PokedollGiganticRellorBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_RELLOR.get()).build(null));
 
-		POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_BULBASAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyBulbasaurBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BULBASAUR),
-				PokedollShinyBulbasaurBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyRellorBlockEntity>> GIGANTIC_POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_RELLOR, () -> BlockEntityType.Builder.of(PokedollGiganticShinyRellorBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_RELLOR.get()).build(null));
 
-		POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_BULBASAUR_POSED),
-				FabricBlockEntityTypeBuilder.create(PokedollBulbasaurPosedBlockEntity::new, ModBlocks.POKEDOLL_BULBASAUR_POSED),
-				PokedollBulbasaurPosedBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSableyeBlockEntity>> GIGANTIC_POKEDOLL_SABLEYE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SABLEYE, () -> BlockEntityType.Builder.of(PokedollGiganticSableyeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SABLEYE.get()).build(null));
 
-		POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_BULBASAUR_POSED),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyBulbasaurPosedBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BULBASAUR_POSED),
-				PokedollShinyBulbasaurPosedBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySableyeBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SABLEYE, () -> BlockEntityType.Builder.of(PokedollGiganticShinySableyeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SABLEYE.get()).build(null));
 
-		POKEDOLL_SQUIRTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SQUIRTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollSquirtleBlockEntity::new, ModBlocks.POKEDOLL_SQUIRTLE),
-				PokedollSquirtleBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSentretBlockEntity>> GIGANTIC_POKEDOLL_SENTRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SENTRET, () -> BlockEntityType.Builder.of(PokedollGiganticSentretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SENTRET.get()).build(null));
 
-		POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SQUIRTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySquirtleBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SQUIRTLE),
-				PokedollShinySquirtleBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySentretBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SENTRET, () -> BlockEntityType.Builder.of(PokedollGiganticShinySentretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SENTRET.get()).build(null));
 
-		POKEDOLL_CHARMANDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CHARMANDER),
-				FabricBlockEntityTypeBuilder.create(PokedollCharmanderBlockEntity::new, ModBlocks.POKEDOLL_CHARMANDER),
-				PokedollCharmanderBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSmolivBlockEntity>> GIGANTIC_POKEDOLL_SMOLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SMOLIV, () -> BlockEntityType.Builder.of(PokedollGiganticSmolivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SMOLIV.get()).build(null));
 
-		POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CHARMANDER),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyCharmanderBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CHARMANDER),
-				PokedollShinyCharmanderBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySmolivBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SMOLIV, () -> BlockEntityType.Builder.of(PokedollGiganticShinySmolivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SMOLIV.get()).build(null));
 
-		POKEDOLL_LICKITUNG_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_LICKITUNG),
-				FabricBlockEntityTypeBuilder.create(PokedollLickitungBlockEntity::new, ModBlocks.POKEDOLL_LICKITUNG),
-				PokedollLickitungBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSnorlaxBlockEntity>> GIGANTIC_POKEDOLL_SNORLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SNORLAX, () -> BlockEntityType.Builder.of(PokedollGiganticSnorlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SNORLAX.get()).build(null));
 
-		POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_LICKITUNG),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyLickitungBlockEntity::new, ModBlocks.POKEDOLL_SHINY_LICKITUNG),
-				PokedollShinyLickitungBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySnorlaxBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SNORLAX, () -> BlockEntityType.Builder.of(PokedollGiganticShinySnorlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SNORLAX.get()).build(null));
 
-		POKEDOLL_MAREEP_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_MAREEP),
-				FabricBlockEntityTypeBuilder.create(PokedollMareepBlockEntity::new, ModBlocks.POKEDOLL_MAREEP),
-				PokedollMareepBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSquirtleBlockEntity>> GIGANTIC_POKEDOLL_SQUIRTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SQUIRTLE, () -> BlockEntityType.Builder.of(PokedollGiganticSquirtleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SQUIRTLE.get()).build(null));
 
-		POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_MAREEP),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyMareepBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MAREEP),
-				PokedollShinyMareepBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySquirtleBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SQUIRTLE, () -> BlockEntityType.Builder.of(PokedollGiganticShinySquirtleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SQUIRTLE.get()).build(null));
 
-		POKEDOLL_FLAAFFY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_FLAAFFY),
-				FabricBlockEntityTypeBuilder.create(PokedollFlaaffyBlockEntity::new, ModBlocks.POKEDOLL_FLAAFFY),
-				PokedollFlaaffyBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSwinubBlockEntity>> GIGANTIC_POKEDOLL_SWINUB_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SWINUB, () -> BlockEntityType.Builder.of(PokedollGiganticSwinubBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SWINUB.get()).build(null));
 
-		POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_FLAAFFY),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyFlaaffyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FLAAFFY),
-				PokedollShinyFlaaffyBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySwinubBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SWINUB, () -> BlockEntityType.Builder.of(PokedollGiganticShinySwinubBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SWINUB.get()).build(null));
 
-		POKEDOLL_SMOLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SMOLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollSmolivBlockEntity::new, ModBlocks.POKEDOLL_SMOLIV),
-				PokedollSmolivBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticVenusaurBlockEntity>> GIGANTIC_POKEDOLL_VENUSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_VENUSAUR, () -> BlockEntityType.Builder.of(PokedollGiganticVenusaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_VENUSAUR.get()).build(null));
 
-		POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SMOLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySmolivBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SMOLIV),
-				PokedollShinySmolivBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyVenusaurBlockEntity>> GIGANTIC_POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_VENUSAUR, () -> BlockEntityType.Builder.of(PokedollGiganticShinyVenusaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_VENUSAUR.get()).build(null));
 
-		POKEDOLL_DOLLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_DOLLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollDollivBlockEntity::new, ModBlocks.POKEDOLL_DOLLIV),
-				PokedollDollivBlockEntity.class
-		);
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticWartortleBlockEntity>> GIGANTIC_POKEDOLL_WARTORTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_WARTORTLE, () -> BlockEntityType.Builder.of(PokedollGiganticWartortleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WARTORTLE.get()).build(null));
 
-		POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_DOLLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyDollivBlockEntity::new, ModBlocks.POKEDOLL_SHINY_DOLLIV),
-				PokedollShinyDollivBlockEntity.class
-		);
-
-		POKEDOLL_ARBOLIVA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_ARBOLIVA),
-				FabricBlockEntityTypeBuilder.create(PokedollArbolivaBlockEntity::new, ModBlocks.POKEDOLL_ARBOLIVA),
-				PokedollArbolivaBlockEntity.class
-		);
-
-		POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_ARBOLIVA),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyArbolivaBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ARBOLIVA),
-				PokedollShinyArbolivaBlockEntity.class
-		);
-
-		POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_WASHING_MACHINE),
-				FabricBlockEntityTypeBuilder.create(PokedollWashingMachineBlockEntity::new, ModBlocks.POKEDOLL_WASHING_MACHINE),
-				PokedollWashingMachineBlockEntity.class
-		);
-
-		POKEDOLL_SNORLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SNORLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollSnorlaxBlockEntity::new, ModBlocks.POKEDOLL_SNORLAX),
-				PokedollSnorlaxBlockEntity.class
-		);
-
-		POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SNORLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySnorlaxBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SNORLAX),
-				PokedollShinySnorlaxBlockEntity.class
-		);
-
-		POKEDOLL_AMPHAROS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_AMPHAROS),
-				FabricBlockEntityTypeBuilder.create(PokedollAmpharosBlockEntity::new, ModBlocks.POKEDOLL_AMPHAROS),
-				PokedollAmpharosBlockEntity.class
-		);
-
-		POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_AMPHAROS),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyAmpharosBlockEntity::new, ModBlocks.POKEDOLL_SHINY_AMPHAROS),
-				PokedollShinyAmpharosBlockEntity.class
-		);
-
-		POKEDOLL_SENTRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SENTRET),
-				FabricBlockEntityTypeBuilder.create(PokedollSentretBlockEntity::new, ModBlocks.POKEDOLL_SENTRET),
-				PokedollSentretBlockEntity.class
-		);
-
-		POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SENTRET),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySentretBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SENTRET),
-				PokedollShinySentretBlockEntity.class
-		);
-
-		POKEDOLL_FURRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_FURRET),
-				FabricBlockEntityTypeBuilder.create(PokedollFurretBlockEntity::new, ModBlocks.POKEDOLL_FURRET),
-				PokedollFurretBlockEntity.class
-		);
-
-		POKEDOLL_SHINY_FURRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_FURRET),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyFurretBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FURRET),
-				PokedollShinyFurretBlockEntity.class
-		);
-
-		POKEDOLL_APPLIN_BASKET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.APPLIN_BASKET),
-				FabricBlockEntityTypeBuilder.create(PokedollApplinBasketBlockEntity::new, ModBlocks.POKEDOLL_APPLIN_BASKET),
-				PokedollApplinBasketBlockEntity.class
-		);
-		POKEDOLL_SHINY_APPLIN_BASKET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.SHINY_APPLIN_BASKET),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyApplinBasketBlockEntity::new, ModBlocks.POKEDOLL_SHINY_APPLIN_BASKET),
-				PokedollShinyApplinBasketBlockEntity.class
-		);
-
-		POKEDOLL_MUNCHLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_MUNCHLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollMunchlaxBlockEntity::new, ModBlocks.POKEDOLL_MUNCHLAX),
-				PokedollMunchlaxBlockEntity.class
-		);
-		POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_MUNCHLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyMunchlaxBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MUNCHLAX),
-				PokedollShinyMunchlaxBlockEntity.class
-		);
-
-		POKEDOLL_RABSCA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_RABSCA),
-				FabricBlockEntityTypeBuilder.create(PokedollRabscaBlockEntity::new, ModBlocks.POKEDOLL_RABSCA),
-				PokedollRabscaBlockEntity.class
-		);
-		POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_RABSCA),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyRabscaBlockEntity::new, ModBlocks.POKEDOLL_SHINY_RABSCA),
-				PokedollShinyRabscaBlockEntity.class
-		);
-
-		POKEDOLL_RELLOR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_RELLOR),
-				FabricBlockEntityTypeBuilder.create(PokedollRellorBlockEntity::new, ModBlocks.POKEDOLL_RELLOR),
-				PokedollRellorBlockEntity.class
-		);
-		POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_RELLOR),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyRellorBlockEntity::new, ModBlocks.POKEDOLL_SHINY_RELLOR),
-				PokedollShinyRellorBlockEntity.class
-		);
-
-		POKEDOLL_WARTORTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_WARTORTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollWartortleBlockEntity::new, ModBlocks.POKEDOLL_WARTORTLE),
-				PokedollWartortleBlockEntity.class
-		);
-		POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_WARTORTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyWartortleBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WARTORTLE),
-				PokedollShinyWartortleBlockEntity.class
-		);
-
-		POKEDOLL_SABLEYE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SABLEYE),
-				FabricBlockEntityTypeBuilder.create(PokedollSableyeBlockEntity::new, ModBlocks.POKEDOLL_SABLEYE),
-				PokedollSableyeBlockEntity.class
-		);
-		POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SABLEYE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySableyeBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SABLEYE),
-				PokedollShinySableyeBlockEntity.class
-		);
-
-		POKEDOLL_ABSOL_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_ABSOL),
-				FabricBlockEntityTypeBuilder.create(PokedollAbsolBlockEntity::new, ModBlocks.POKEDOLL_ABSOL),
-				PokedollAbsolBlockEntity.class
-		);
-		POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_ABSOL),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyAbsolBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ABSOL),
-				PokedollShinyAbsolBlockEntity.class
-		);
-
-		POKEDOLL_HAPPINY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_HAPPINY),
-				FabricBlockEntityTypeBuilder.create(PokedollHappinyBlockEntity::new, ModBlocks.POKEDOLL_HAPPINY),
-				PokedollHappinyBlockEntity.class
-		);
-		POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_HAPPINY),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyHappinyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_HAPPINY),
-				PokedollShinyHappinyBlockEntity.class
-		);
-
-		POKEDOLL_IVYSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_IVYSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollIvysaurBlockEntity::new, ModBlocks.POKEDOLL_IVYSAUR),
-				PokedollIvysaurBlockEntity.class
-		);
-		POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_IVYSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyIvysaurBlockEntity::new, ModBlocks.POKEDOLL_SHINY_IVYSAUR),
-				PokedollShinyIvysaurBlockEntity.class
-		);
-
-		POKEDOLL_VENUSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_VENUSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollVenusaurBlockEntity::new, ModBlocks.POKEDOLL_VENUSAUR),
-				PokedollVenusaurBlockEntity.class
-		);
-		POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_VENUSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyVenusaurBlockEntity::new, ModBlocks.POKEDOLL_SHINY_VENUSAUR),
-				PokedollShinyVenusaurBlockEntity.class
-		);
-
-		POKEDOLL_AIRUHSEA_FIGURINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.AIRUHSEA_FIGURINE),
-				FabricBlockEntityTypeBuilder.create(PokedollAiruhseaFigurineBlockEntity::new, ModBlocks.POKEDOLL_AIRUHSEA_FIGURINE),
-				PokedollAiruhseaFigurineBlockEntity.class
-		);
-
-		POKEDOLL_DAMORGO_FIGURINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.DAMORGO_FIGURINE),
-				FabricBlockEntityTypeBuilder.create(PokedollDamorgoFigurineBlockEntity::new, ModBlocks.POKEDOLL_DAMORGO_FIGURINE),
-				PokedollDamorgoFigurineBlockEntity.class
-		);
-
-		POKEDOLL_DONCHEADLE_FIGURINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.DONCHEADLE_FIGURINE),
-				FabricBlockEntityTypeBuilder.create(PokedollDoncheadleFigurineBlockEntity::new, ModBlocks.POKEDOLL_DONCHEADLE_FIGURINE),
-				PokedollDoncheadleFigurineBlockEntity.class
-		);
-
-		POKEDOLL_MAGIKARP_FISHBOWL_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.MAGIKARP_FISHBOWL),
-				FabricBlockEntityTypeBuilder.create(PokedollMagikarpFishbowlBlockEntity::new, ModBlocks.POKEDOLL_MAGIKARP_FISHBOWL),
-				PokedollMagikarpFishbowlBlockEntity.class
-		);
-		POKEDOLL_SHINY_MAGIKARP_FISHBOWL_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.SHINY_MAGIKARP_FISHBOWL),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyMagikarpFishbowlBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MAGIKARP_FISHBOWL),
-				PokedollShinyMagikarpFishbowlBlockEntity.class
-		);
-
-		POKEDOLL_POKEMON_TROPHY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEMON_TROPHY),
-				FabricBlockEntityTypeBuilder.create(PokedollPokemonTrophyBlockEntity::new, ModBlocks.POKEDOLL_POKEMON_TROPHY),
-				PokedollPokemonTrophyBlockEntity.class
-		);
-
-		POKEDOLL_BLASTOISE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_BLASTOISE),
-				FabricBlockEntityTypeBuilder.create(PokedollBlastoiseBlockEntity::new, ModBlocks.POKEDOLL_BLASTOISE),
-				PokedollBlastoiseBlockEntity.class
-		);
-		POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_BLASTOISE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyBlastoiseBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BLASTOISE),
-				PokedollShinyBlastoiseBlockEntity.class
-		);
-
-		POKEDOLL_SWINUB_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SWINUB),
-				FabricBlockEntityTypeBuilder.create(PokedollSwinubBlockEntity::new, ModBlocks.POKEDOLL_SWINUB),
-				PokedollSwinubBlockEntity.class
-		);
-		POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SWINUB),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySwinubBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SWINUB),
-				PokedollShinySwinubBlockEntity.class
-		);
-		POKEDOLL_WOOPER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_WOOPER),
-				FabricBlockEntityTypeBuilder.create(PokedollWooperBlockEntity::new, ModBlocks.POKEDOLL_WOOPER),
-				PokedollWooperBlockEntity.class
-		);
-		POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_WOOPER),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyWooperBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WOOPER),
-				PokedollShinyWooperBlockEntity.class
-		);
-
-		POKEDOLL_QUAGSIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_QUAGSIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollQuagsireBlockEntity::new, ModBlocks.POKEDOLL_QUAGSIRE),
-				PokedollQuagsireBlockEntity.class
-		);
-		POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_QUAGSIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyQuagsireBlockEntity::new, ModBlocks.POKEDOLL_SHINY_QUAGSIRE),
-				PokedollShinyQuagsireBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_ABSOL_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_ABSOL),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticAbsolBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ABSOL),
-				PokedollGiganticAbsolBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_ABSOL),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyAbsolBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ABSOL),
-				PokedollGiganticShinyAbsolBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_AMPHAROS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_AMPHAROS),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticAmpharosBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_AMPHAROS),
-				PokedollGiganticAmpharosBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_AMPHAROS),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyAmpharosBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_AMPHAROS),
-				PokedollGiganticShinyAmpharosBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_ARBOLIVA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_ARBOLIVA),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticArbolivaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ARBOLIVA),
-				PokedollGiganticArbolivaBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_ARBOLIVA),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyArbolivaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ARBOLIVA),
-				PokedollGiganticShinyArbolivaBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_BLASTOISE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_BLASTOISE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticBlastoiseBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BLASTOISE),
-				PokedollGiganticBlastoiseBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_BLASTOISE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyBlastoiseBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BLASTOISE),
-				PokedollGiganticShinyBlastoiseBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_BULBASAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_BULBASAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticBulbasaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BULBASAUR),
-				PokedollGiganticBulbasaurBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_BULBASAUR_POSED),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticBulbasaurPosedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BULBASAUR_POSED),
-				PokedollGiganticBulbasaurPosedBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_BULBASAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyBulbasaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BULBASAUR),
-				PokedollGiganticShinyBulbasaurBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyBulbasaurPosedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED),
-				PokedollGiganticShinyBulbasaurPosedBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_CALYREX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CALYREX),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticCalyrexBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CALYREX),
-				PokedollGiganticCalyrexBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CALYREX),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCalyrexBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CALYREX),
-				PokedollGiganticShinyCalyrexBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CALYREX_ANIMATED),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticCalyrexAnimatedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CALYREX_ANIMATED),
-				PokedollGiganticCalyrexAnimatedBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCalyrexAnimatedBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED),
-				PokedollGiganticShinyCalyrexAnimatedBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_CHARMANDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CHARMANDER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticCharmanderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CHARMANDER),
-				PokedollGiganticCharmanderBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CHARMANDER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCharmanderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CHARMANDER),
-				PokedollGiganticShinyCharmanderBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_DOLLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_DOLLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticDollivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_DOLLIV),
-				PokedollGiganticDollivBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_DOLLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyDollivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_DOLLIV),
-				PokedollGiganticShinyDollivBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_FLAAFFY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_FLAAFFY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticFlaaffyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FLAAFFY),
-				PokedollGiganticFlaaffyBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_FLAAFFY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyFlaaffyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FLAAFFY),
-				PokedollGiganticShinyFlaaffyBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_FURRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_FURRET),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticFurretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FURRET),
-				PokedollGiganticFurretBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_FURRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_FURRET),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyFurretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FURRET),
-				PokedollGiganticShinyFurretBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_HAPPINY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_HAPPINY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticHappinyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_HAPPINY),
-				PokedollGiganticHappinyBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_HAPPINY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyHappinyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_HAPPINY),
-				PokedollGiganticShinyHappinyBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_IVYSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_IVYSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticIvysaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_IVYSAUR),
-				PokedollGiganticIvysaurBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_IVYSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyIvysaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_IVYSAUR),
-				PokedollGiganticShinyIvysaurBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_LICKITUNG_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_LICKITUNG),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticLickitungBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_LICKITUNG),
-				PokedollGiganticLickitungBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_LICKITUNG),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyLickitungBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_LICKITUNG),
-				PokedollGiganticShinyLickitungBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_MAREEP_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_MAREEP),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticMareepBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MAREEP),
-				PokedollGiganticMareepBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_MAREEP),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyMareepBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MAREEP),
-				PokedollGiganticShinyMareepBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_MUNCHLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_MUNCHLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticMunchlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MUNCHLAX),
-				PokedollGiganticMunchlaxBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_MUNCHLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyMunchlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MUNCHLAX),
-				PokedollGiganticShinyMunchlaxBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_QUAGSIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_QUAGSIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticQuagsireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_QUAGSIRE),
-				PokedollGiganticQuagsireBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_QUAGSIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyQuagsireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_QUAGSIRE),
-				PokedollGiganticShinyQuagsireBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_RABSCA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_RABSCA),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticRabscaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_RABSCA),
-				PokedollGiganticRabscaBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_RABSCA),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyRabscaBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_RABSCA),
-				PokedollGiganticShinyRabscaBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_RELLOR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_RELLOR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticRellorBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_RELLOR),
-				PokedollGiganticRellorBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_RELLOR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyRellorBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_RELLOR),
-				PokedollGiganticShinyRellorBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SABLEYE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SABLEYE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSableyeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SABLEYE),
-				PokedollGiganticSableyeBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SABLEYE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySableyeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SABLEYE),
-				PokedollGiganticShinySableyeBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SENTRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SENTRET),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSentretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SENTRET),
-				PokedollGiganticSentretBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SENTRET),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySentretBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SENTRET),
-				PokedollGiganticShinySentretBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SMOLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SMOLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSmolivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SMOLIV),
-				PokedollGiganticSmolivBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SMOLIV),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySmolivBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SMOLIV),
-				PokedollGiganticShinySmolivBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SNORLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SNORLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSnorlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SNORLAX),
-				PokedollGiganticSnorlaxBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SNORLAX),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySnorlaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SNORLAX),
-				PokedollGiganticShinySnorlaxBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SQUIRTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SQUIRTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSquirtleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SQUIRTLE),
-				PokedollGiganticSquirtleBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SQUIRTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySquirtleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SQUIRTLE),
-				PokedollGiganticShinySquirtleBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SWINUB_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SWINUB),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSwinubBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SWINUB),
-				PokedollGiganticSwinubBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SWINUB),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySwinubBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SWINUB),
-				PokedollGiganticShinySwinubBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_VENUSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_VENUSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticVenusaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_VENUSAUR),
-				PokedollGiganticVenusaurBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_VENUSAUR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyVenusaurBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_VENUSAUR),
-				PokedollGiganticShinyVenusaurBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_WARTORTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_WARTORTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticWartortleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WARTORTLE),
-				PokedollGiganticWartortleBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_WARTORTLE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyWartortleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WARTORTLE),
-				PokedollGiganticShinyWartortleBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_WASHING_MACHINE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticWashingMachineBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WASHING_MACHINE),
-				PokedollGiganticWashingMachineBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_WOOPER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_WOOPER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticWooperBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WOOPER),
-				PokedollGiganticWooperBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_WOOPER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyWooperBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WOOPER),
-				PokedollGiganticShinyWooperBlockEntity.class
-		);
-
-		POKEDOLL_GASTLY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_GASTLY),
-				FabricBlockEntityTypeBuilder.create(PokedollGastlyBlockEntity::new, ModBlocks.POKEDOLL_GASTLY),
-				PokedollGastlyBlockEntity.class
-		);
-		POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_GASTLY),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyGastlyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GASTLY),
-				PokedollShinyGastlyBlockEntity.class
-		);
-
-		POKEDOLL_GENGAR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_GENGAR),
-				FabricBlockEntityTypeBuilder.create(PokedollGengarBlockEntity::new, ModBlocks.POKEDOLL_GENGAR),
-				PokedollGengarBlockEntity.class
-		);
-		POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_GENGAR),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyGengarBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GENGAR),
-				PokedollShinyGengarBlockEntity.class
-		);
-
-		POKEDOLL_DRIFLOON_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_DRIFLOON),
-				FabricBlockEntityTypeBuilder.create(PokedollDrifloonBlockEntity::new, ModBlocks.POKEDOLL_DRIFLOON),
-				PokedollDrifloonBlockEntity.class
-		);
-		POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_DRIFLOON),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyDrifloonBlockEntity::new, ModBlocks.POKEDOLL_SHINY_DRIFLOON),
-				PokedollShinyDrifloonBlockEntity.class
-		);
-
-		POKEDOLL_ROOKIDEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_ROOKIDEE),
-				FabricBlockEntityTypeBuilder.create(PokedollRookideeBlockEntity::new, ModBlocks.POKEDOLL_ROOKIDEE),
-				PokedollRookideeBlockEntity.class
-		);
-		POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_ROOKIDEE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyRookideeBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ROOKIDEE),
-				PokedollShinyRookideeBlockEntity.class
-		);
-
-		POKEDOLL_CORVISQUIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CORVISQUIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollCorvisquireBlockEntity::new, ModBlocks.POKEDOLL_CORVISQUIRE),
-				PokedollCorvisquireBlockEntity.class
-		);
-		POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CORVISQUIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyCorvisquireBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CORVISQUIRE),
-				PokedollShinyCorvisquireBlockEntity.class
-		);
-
-		POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CORVIKNIGHT),
-				FabricBlockEntityTypeBuilder.create(PokedollCorviknightBlockEntity::new, ModBlocks.POKEDOLL_CORVIKNIGHT),
-				PokedollCorviknightBlockEntity.class
-		);
-		POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CORVIKNIGHT),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyCorviknightBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CORVIKNIGHT),
-				PokedollShinyCorviknightBlockEntity.class
-		);
-
-		POKEDOLL_STONJOURNER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_STONJOURNER),
-				FabricBlockEntityTypeBuilder.create(PokedollStonjournerBlockEntity::new, ModBlocks.POKEDOLL_STONJOURNER),
-				PokedollStonjournerBlockEntity.class
-		);
-		POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_STONJOURNER),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyStonjournerBlockEntity::new, ModBlocks.POKEDOLL_SHINY_STONJOURNER),
-				PokedollShinyStonjournerBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CORVIKNIGHT),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticCorviknightBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CORVIKNIGHT),
-				PokedollGiganticCorviknightBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCorviknightBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT),
-				PokedollGiganticShinyCorviknightBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_CORVISQUIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CORVISQUIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticCorvisquireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CORVISQUIRE),
-				PokedollGiganticCorvisquireBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCorvisquireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE),
-				PokedollGiganticShinyCorvisquireBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_DRIFLOON_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_DRIFLOON),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticDrifloonBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_DRIFLOON),
-				PokedollGiganticDrifloonBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_DRIFLOON),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyDrifloonBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_DRIFLOON),
-				PokedollGiganticShinyDrifloonBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_GASTLY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_GASTLY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticGastlyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GASTLY),
-				PokedollGiganticGastlyBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_GASTLY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyGastlyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GASTLY),
-				PokedollGiganticShinyGastlyBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_GENGAR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_GENGAR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticGengarBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GENGAR),
-				PokedollGiganticGengarBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_GENGAR),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyGengarBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GENGAR),
-				PokedollGiganticShinyGengarBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_ROOKIDEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_ROOKIDEE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticRookideeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ROOKIDEE),
-				PokedollGiganticRookideeBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_ROOKIDEE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyRookideeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ROOKIDEE),
-				PokedollGiganticShinyRookideeBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_STONJOURNER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_STONJOURNER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticStonjournerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_STONJOURNER),
-				PokedollGiganticStonjournerBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_STONJOURNER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyStonjournerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_STONJOURNER),
-				PokedollGiganticShinyStonjournerBlockEntity.class
-		);
-
-		POKEDOLL_EEVEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_EEVEE),
-				FabricBlockEntityTypeBuilder.create(PokedollEeveeBlockEntity::new, ModBlocks.POKEDOLL_EEVEE),
-				PokedollEeveeBlockEntity.class
-		);
-		POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_EEVEE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyEeveeBlockEntity::new, ModBlocks.POKEDOLL_SHINY_EEVEE),
-				PokedollShinyEeveeBlockEntity.class
-		);
-
-		POKEDOLL_SANDYGAST_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SANDYGAST),
-				FabricBlockEntityTypeBuilder.create(PokedollSandygastBlockEntity::new, ModBlocks.POKEDOLL_SANDYGAST),
-				PokedollSandygastBlockEntity.class
-		);
-		POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SANDYGAST),
-				FabricBlockEntityTypeBuilder.create(PokedollShinySandygastBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SANDYGAST),
-				PokedollShinySandygastBlockEntity.class
-		);
-
-		POKEDOLL_PALOSSAND_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_PALOSSAND),
-				FabricBlockEntityTypeBuilder.create(PokedollPalossandBlockEntity::new, ModBlocks.POKEDOLL_PALOSSAND),
-				PokedollPalossandBlockEntity.class
-		);
-		POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_PALOSSAND),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyPalossandBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PALOSSAND),
-				PokedollShinyPalossandBlockEntity.class
-		);
-
-		POKEDOLL_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollGholdengoBlockEntity::new, ModBlocks.POKEDOLL_GHOLDENGO),
-				PokedollGholdengoBlockEntity.class
-		);
-		POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyGholdengoBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GHOLDENGO),
-				PokedollShinyGholdengoBlockEntity.class
-		);
-		POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_NETHERITE_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollNetheriteGholdengoBlockEntity::new, ModBlocks.POKEDOLL_NETHERITE_GHOLDENGO),
-				PokedollNetheriteGholdengoBlockEntity.class
-		);
-		POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_NETHERITE_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyNetheriteGholdengoBlockEntity::new, ModBlocks.POKEDOLL_SHINY_NETHERITE_GHOLDENGO),
-				PokedollShinyNetheriteGholdengoBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_EEVEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_EEVEE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticEeveeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_EEVEE),
-				PokedollGiganticEeveeBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_EEVEE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyEeveeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_EEVEE),
-				PokedollGiganticShinyEeveeBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GHOLDENGO),
-				PokedollGiganticGholdengoBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GHOLDENGO),
-				PokedollGiganticShinyGholdengoBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticNetheriteGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO),
-				PokedollGiganticNetheriteGholdengoBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyNetheriteGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO),
-				PokedollGiganticShinyNetheriteGholdengoBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_PALOSSAND_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_PALOSSAND),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticPalossandBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PALOSSAND),
-				PokedollGiganticPalossandBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_PALOSSAND),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyPalossandBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PALOSSAND),
-				PokedollGiganticShinyPalossandBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SANDYGAST_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SANDYGAST),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSandygastBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SANDYGAST),
-				PokedollGiganticSandygastBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SANDYGAST),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySandygastBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SANDYGAST),
-				PokedollGiganticShinySandygastBlockEntity.class
-		);
-
-		POKEDOLL_SHELLDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHELLDER),
-				FabricBlockEntityTypeBuilder.create(PokedollShellderBlockEntity::new, ModBlocks.POKEDOLL_SHELLDER),
-				PokedollShellderBlockEntity.class
-		);
-		POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SHELLDER),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyShellderBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SHELLDER),
-				PokedollShinyShellderBlockEntity.class
-		);
-
-		POKEDOLL_CLOYSTER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CLOYSTER),
-				FabricBlockEntityTypeBuilder.create(PokedollCloysterBlockEntity::new, ModBlocks.POKEDOLL_CLOYSTER),
-				PokedollCloysterBlockEntity.class
-		);
-		POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CLOYSTER),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyCloysterBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CLOYSTER),
-				PokedollShinyCloysterBlockEntity.class
-		);
-
-		POKEDOLL_WAILMER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_WAILMER),
-				FabricBlockEntityTypeBuilder.create(PokedollWailmerBlockEntity::new, ModBlocks.POKEDOLL_WAILMER),
-				PokedollWailmerBlockEntity.class
-		);
-		POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_WAILMER),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyWailmerBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WAILMER),
-				PokedollShinyWailmerBlockEntity.class
-		);
-
-		POKEDOLL_WAILORD_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_WAILORD),
-				FabricBlockEntityTypeBuilder.create(PokedollWailordBlockEntity::new, ModBlocks.POKEDOLL_WAILORD),
-				PokedollWailordBlockEntity.class
-		);
-		POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_WAILORD),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyWailordBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WAILORD),
-				PokedollShinyWailordBlockEntity.class
-		);
-
-		POKEDOLL_TROPIUS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_TROPIUS),
-				FabricBlockEntityTypeBuilder.create(PokedollTropiusBlockEntity::new, ModBlocks.POKEDOLL_TROPIUS),
-				PokedollTropiusBlockEntity.class
-		);
-		POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_TROPIUS),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyTropiusBlockEntity::new, ModBlocks.POKEDOLL_SHINY_TROPIUS),
-				PokedollShinyTropiusBlockEntity.class
-		);
-
-		POKEDOLL_KYOGRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_KYOGRE),
-				FabricBlockEntityTypeBuilder.create(PokedollKyogreBlockEntity::new, ModBlocks.POKEDOLL_KYOGRE),
-				PokedollKyogreBlockEntity.class
-		);
-		POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_KYOGRE),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyKyogreBlockEntity::new, ModBlocks.POKEDOLL_SHINY_KYOGRE),
-				PokedollShinyKyogreBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_CLOYSTER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CLOYSTER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticCloysterBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CLOYSTER),
-				PokedollGiganticCloysterBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CLOYSTER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCloysterBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CLOYSTER),
-				PokedollGiganticShinyCloysterBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_KYOGRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_KYOGRE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticKyogreBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_KYOGRE),
-				PokedollGiganticKyogreBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_KYOGRE),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyKyogreBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_KYOGRE),
-				PokedollGiganticShinyKyogreBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_SHELLDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHELLDER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShellderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHELLDER),
-				PokedollGiganticShellderBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SHELLDER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyShellderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SHELLDER),
-				PokedollGiganticShinyShellderBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_TROPIUS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_TROPIUS),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticTropiusBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_TROPIUS),
-				PokedollGiganticTropiusBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_TROPIUS),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyTropiusBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_TROPIUS),
-				PokedollGiganticShinyTropiusBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_WAILMER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_WAILMER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticWailmerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WAILMER),
-				PokedollGiganticWailmerBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_WAILMER),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyWailmerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WAILMER),
-				PokedollGiganticShinyWailmerBlockEntity.class
-		);
-
-		GIGANTIC_POKEDOLL_WAILORD_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_WAILORD),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticWailordBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WAILORD),
-				PokedollGiganticWailordBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_WAILORD),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyWailordBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WAILORD),
-				PokedollGiganticShinyWailordBlockEntity.class
-		);
-
-        GIGANTIC_POKEDOLL_MARSHADOW_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_MARSHADOW),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticMarshadowBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MARSHADOW),
-            PokedollGiganticMarshadowBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_MARSHADOW),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyMarshadowBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MARSHADOW),
-            PokedollGiganticShinyMarshadowBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_MARSHADOW_ZENITH),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticMarshadowZenithBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MARSHADOW_ZENITH),
-            PokedollGiganticMarshadowZenithBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyMarshadowZenithBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH),
-            PokedollGiganticShinyMarshadowZenithBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_PHANTUMP_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_PHANTUMP),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticPhantumpBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PHANTUMP),
-            PokedollGiganticPhantumpBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_PHANTUMP),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyPhantumpBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PHANTUMP),
-            PokedollGiganticShinyPhantumpBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_PUMPKABOO_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_PUMPKABOO),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticPumpkabooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PUMPKABOO),
-            PokedollGiganticPumpkabooBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_PUMPKABOO),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyPumpkabooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PUMPKABOO),
-            PokedollGiganticShinyPumpkabooBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_TREVENANT_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_TREVENANT),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticTrevenantBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_TREVENANT),
-            PokedollGiganticTrevenantBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_TREVENANT),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyTrevenantBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_TREVENANT),
-            PokedollGiganticShinyTrevenantBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_BELLOSSOM_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_BELLOSSOM),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticBellossomBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BELLOSSOM),
-            PokedollGiganticBellossomBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_BELLOSSOM),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyBellossomBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BELLOSSOM),
-            PokedollGiganticShinyBellossomBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_MIMIKYU_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_MIMIKYU),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticMimikyuBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MIMIKYU),
-            PokedollGiganticMimikyuBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_MIMIKYU),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyMimikyuBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MIMIKYU),
-            PokedollGiganticShinyMimikyuBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_ROWLET_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_ROWLET),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticRowletBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ROWLET),
-            PokedollGiganticRowletBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_ROWLET),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyRowletBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ROWLET),
-            PokedollGiganticShinyRowletBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_BEARTIC_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_BEARTIC),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticBearticBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BEARTIC),
-            PokedollGiganticBearticBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_BEARTIC),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyBearticBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BEARTIC),
-            PokedollGiganticShinyBearticBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_CETODDLE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CETODDLE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticCetoddleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CETODDLE),
-            PokedollGiganticCetoddleBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CETODDLE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCetoddleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CETODDLE),
-            PokedollGiganticShinyCetoddleBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_CUBCHOO),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CUBCHOO),
-            PokedollGiganticCubchooBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_CUBCHOO),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CUBCHOO),
-            PokedollGiganticShinyCubchooBlockEntity.class
-        );
-
-		GIGANTIC_POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_ANIMATED_CUBCHOO),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticAnimatedCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CUBCHOO_ANIMATED),
-				PokedollGiganticAnimatedCubchooBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_ANIMATED_CUBCHOO),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyAnimatedCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CUBCHOO_ANIMATED),
-				PokedollGiganticShinyAnimatedCubchooBlockEntity.class
-		);
-
-        GIGANTIC_POKEDOLL_DELIBIRD_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_DELIBIRD),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticDelibirdBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_DELIBIRD),
-            PokedollGiganticDelibirdBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_DELIBIRD),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyDelibirdBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_DELIBIRD),
-            PokedollGiganticShinyDelibirdBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_EISCUE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_EISCUE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticEiscueBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_EISCUE),
-            PokedollGiganticEiscueBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_EISCUE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyEiscueBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_EISCUE),
-            PokedollGiganticShinyEiscueBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_FRIGIBAX_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_FRIGIBAX),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticFrigibaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FRIGIBAX),
-            PokedollGiganticFrigibaxBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_FRIGIBAX),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyFrigibaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FRIGIBAX),
-            PokedollGiganticShinyFrigibaxBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_FROSLASS_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_FROSLASS),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticFroslassBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FROSLASS),
-            PokedollGiganticFroslassBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_FROSLASS),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyFroslassBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FROSLASS),
-            PokedollGiganticShinyFroslassBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_GLALIE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_GLALIE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticGlalieBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GLALIE),
-            PokedollGiganticGlalieBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_GLALIE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyGlalieBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GLALIE),
-            PokedollGiganticShinyGlalieBlockEntity.class
-        );
-
-        GIGANTIC_EISCUE_HEAD_PILE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_EISCUE_HEAD_PILE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticHeadpileBlockEntity::new, ModBlocks.GIGANTIC_EISCUE_HEAD_PILE),
-            PokedollGiganticHeadpileBlockEntity.class
-        );
-        GIGANTIC_SHINY_EISCUE_HEAD_PILE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_EISCUE_SHINY_HEAD_PILE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyHeadpileBlockEntity::new, ModBlocks.GIGANTIC_EISCUE_SHINY_HEAD_PILE),
-            PokedollGiganticShinyHeadpileBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_LUVDISC_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_LUVDISC),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticLuvdiscBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_LUVDISC),
-            PokedollGiganticLuvdiscBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_LUVDISC),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyLuvdiscBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_LUVDISC),
-            PokedollGiganticShinyLuvdiscBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_NOICE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_EISCUE_NOICE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticNoiceBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_EISCUE_NOICE),
-            PokedollGiganticNoiceBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_NOICE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_EISCUE_NOICE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyNoiceBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_EISCUE_NOICE),
-            PokedollGiganticShinyNoiceBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_PILOSWINE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_PILOSWINE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticPiloswineBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PILOSWINE),
-            PokedollGiganticPiloswineBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_PILOSWINE),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyPiloswineBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PILOSWINE),
-            PokedollGiganticShinyPiloswineBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_RIOLU_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_RIOLU),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticRioluBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_RIOLU),
-            PokedollGiganticRioluBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_RIOLU),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyRioluBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_RIOLU),
-            PokedollGiganticShinyRioluBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_SNORUNT_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SNORUNT),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticSnoruntBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SNORUNT),
-            PokedollGiganticSnoruntBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SNORUNT),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySnoruntBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SNORUNT),
-            PokedollGiganticShinySnoruntBlockEntity.class
-        );
-
-		GIGANTIC_POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SNORUNT_FAMILY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticSnoruntFamilyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SNORUNT_FAMILY),
-				PokedollGiganticSnoruntFamilyBlockEntity.class
-		);
-		GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY),
-				FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySnoruntFamilyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY),
-				PokedollGiganticShinySnoruntFamilyBlockEntity.class
-		);
-
-        GIGANTIC_POKEDOLL_SPHEAL_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SPHEAL),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticSphealBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SPHEAL),
-            PokedollGiganticSphealBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_SPHEAL),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinySphealBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SPHEAL),
-            PokedollGiganticShinySphealBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_TREECKO_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_TREECKO),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticTreeckoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_TREECKO),
-            PokedollGiganticTreeckoBlockEntity.class
-        );
-        GIGANTIC_POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SHINY_TREECKO),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticShinyTreeckoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_TREECKO),
-            PokedollGiganticShinyTreeckoBlockEntity.class
-        );
-
-        GIGANTIC_POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY = registerBlockEntity(
-            new Identifier(Pokeblocks.MOD_ID, PokeIDs.GIGANTIC_POKEDOLL_SKIBIDI_MEWLET),
-            FabricBlockEntityTypeBuilder.create(PokedollGiganticSkibidiMewletBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SKIBIDI_MEWLET),
-            PokedollGiganticSkibidiMewletBlockEntity.class
-        );
-		POKEDOLL_PHANTUMP_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_PHANTUMP),
-				FabricBlockEntityTypeBuilder.create(PokedollPhantumpBlockEntity::new, ModBlocks.POKEDOLL_PHANTUMP),
-				PokedollPhantumpBlockEntity.class
-		);
-		POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_PHANTUMP),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyPhantumpBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PHANTUMP),
-				PokedollShinyPhantumpBlockEntity.class
-		);
-
-		POKEDOLL_PUMPKABOO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_PUMPKABOO),
-				FabricBlockEntityTypeBuilder.create(PokedollPumpkabooBlockEntity::new, ModBlocks.POKEDOLL_PUMPKABOO),
-				PokedollPumpkabooBlockEntity.class
-		);
-		POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_PUMPKABOO),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyPumpkabooBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PUMPKABOO),
-				PokedollShinyPumpkabooBlockEntity.class
-		);
-
-		POKEDOLL_TREVENANT_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_TREVENANT),
-				FabricBlockEntityTypeBuilder.create(PokedollTrevenantBlockEntity::new, ModBlocks.POKEDOLL_TREVENANT),
-				PokedollTrevenantBlockEntity.class
-		);
-		POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_TREVENANT),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyTrevenantBlockEntity::new, ModBlocks.POKEDOLL_SHINY_TREVENANT),
-				PokedollShinyTrevenantBlockEntity.class
-		);
-
-		POKEDOLL_MARSHADOW_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_MARSHADOW),
-				FabricBlockEntityTypeBuilder.create(PokedollMarshadowBlockEntity::new, ModBlocks.POKEDOLL_MARSHADOW),
-				PokedollMarshadowBlockEntity.class
-		);
-		POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_MARSHADOW),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyMarshadowBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MARSHADOW),
-				PokedollShinyMarshadowBlockEntity.class
-		);
-
-		POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_MARSHADOW_ZENITH),
-				FabricBlockEntityTypeBuilder.create(PokedollMarshadowZenithBlockEntity::new, ModBlocks.POKEDOLL_MARSHADOW_ZENITH),
-				PokedollMarshadowZenithBlockEntity.class
-		);
-		POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_MARSHADOW_ZENITH),
-				FabricBlockEntityTypeBuilder.create(PokedollShinyMarshadowZenithBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MARSHADOW_ZENITH),
-				PokedollShinyMarshadowZenithBlockEntity.class
-		);
-
-        POKEDOLL_BELLOSSOM_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_BELLOSSOM),
-                FabricBlockEntityTypeBuilder.create(PokedollBellossomBlockEntity::new, ModBlocks.POKEDOLL_BELLOSSOM),
-                PokedollBellossomBlockEntity.class
-        );
-        POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_BELLOSSOM),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyBellossomBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BELLOSSOM),
-                PokedollShinyBellossomBlockEntity.class
-        );
-
-        POKEDOLL_ROWLET_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_ROWLET),
-                FabricBlockEntityTypeBuilder.create(PokedollRowletBlockEntity::new, ModBlocks.POKEDOLL_ROWLET),
-                PokedollRowletBlockEntity.class
-        );
-        POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_ROWLET),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyRowletBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ROWLET),
-                PokedollShinyRowletBlockEntity.class
-        );
-
-        POKEDOLL_MIMIKYU_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_MIMIKYU),
-                FabricBlockEntityTypeBuilder.create(PokedollMimikyuBlockEntity::new, ModBlocks.POKEDOLL_MIMIKYU),
-                PokedollMimikyuBlockEntity.class
-        );
-        POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_MIMIKYU),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyMimikyuBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MIMIKYU),
-                PokedollShinyMimikyuBlockEntity.class
-        );
-
-        POKEDOLL_PILOSWINE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_PILOSWINE),
-                FabricBlockEntityTypeBuilder.create(PokedollPiloswineBlockEntity::new, ModBlocks.POKEDOLL_PILOSWINE),
-                PokedollPiloswineBlockEntity.class
-        );
-        POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_PILOSWINE),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyPiloswineBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PILOSWINE),
-                PokedollShinyPiloswineBlockEntity.class
-        );
-
-        POKEDOLL_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CUBCHOO),
-                FabricBlockEntityTypeBuilder.create(PokedollCubchooBlockEntity::new, ModBlocks.POKEDOLL_CUBCHOO),
-                PokedollCubchooBlockEntity.class
-        );
-        POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CUBCHOO),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyCubchooBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CUBCHOO),
-                PokedollShinyCubchooBlockEntity.class
-        );
-
-        POKEDOLL_BEARTIC_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_BEARTIC),
-                FabricBlockEntityTypeBuilder.create(PokedollBearticBlockEntity::new, ModBlocks.POKEDOLL_BEARTIC),
-                PokedollBearticBlockEntity.class
-        );
-        POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_BEARTIC),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyBearticBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BEARTIC),
-                PokedollShinyBearticBlockEntity.class
-        );
-
-        POKEDOLL_EISCUE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_EISCUE),
-                FabricBlockEntityTypeBuilder.create(PokedollEiscueBlockEntity::new, ModBlocks.POKEDOLL_EISCUE),
-                PokedollEiscueBlockEntity.class
-        );
-        POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_EISCUE),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyEiscueBlockEntity::new, ModBlocks.POKEDOLL_SHINY_EISCUE),
-                PokedollShinyEiscueBlockEntity.class
-        );
-
-        POKEDOLL_EISCUE_NOICE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_EISCUE_NOICE),
-                FabricBlockEntityTypeBuilder.create(PokedollNoiceBlockEntity::new, ModBlocks.POKEDOLL_NOICE),
-                PokedollNoiceBlockEntity.class
-        );
-        POKEDOLL_SHINY_EISCUE_NOICE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_EISCUE_NOICE),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyNoiceBlockEntity::new, ModBlocks.POKEDOLL_SHINY_NOICE),
-                PokedollShinyNoiceBlockEntity.class
-        );
-
-        EISCUE_HEAD_PILE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.EISCUE_HEAD_PILE),
-                FabricBlockEntityTypeBuilder.create(EiscueHeadpileBlockEntity::new, ModBlocks.EISCUE_HEAD_PILE),
-                EiscueHeadpileBlockEntity.class
-        );
-
-        POKEDOLL_CETODDLE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_CETODDLE),
-                FabricBlockEntityTypeBuilder.create(PokedollCetoddleBlockEntity::new, ModBlocks.POKEDOLL_CETODDLE),
-                PokedollCetoddleBlockEntity.class
-        );
-        POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_CETODDLE),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyCetoddleBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CETODDLE),
-                PokedollShinyCetoddleBlockEntity.class
-        );
-
-        POKEDOLL_LUVDISC_CUSHION_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.LUVDISC_CUSHION),
-                FabricBlockEntityTypeBuilder.create(PokedollLuvdiscCushionBlockEntity::new, ModBlocks.POKEDOLL_LUVDISC_CUSHION),
-                PokedollLuvdiscCushionBlockEntity.class
-        );
-
-        POKEDOLL_DELIBIRD_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_DELIBIRD),
-                FabricBlockEntityTypeBuilder.create(PokedollDelibirdBlockEntity::new, ModBlocks.POKEDOLL_DELIBIRD),
-                PokedollDelibirdBlockEntity.class
-        );
-        POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_DELIBIRD),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyDelibirdBlockEntity::new, ModBlocks.POKEDOLL_SHINY_DELIBIRD),
-                PokedollShinyDelibirdBlockEntity.class
-        );
-
-        POKEDOLL_TREECKO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_TREECKO),
-                FabricBlockEntityTypeBuilder.create(PokedollTreeckoBlockEntity::new, ModBlocks.POKEDOLL_TREECKO),
-                PokedollTreeckoBlockEntity.class
-        );
-        POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_TREECKO),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyTreeckoBlockEntity::new, ModBlocks.POKEDOLL_SHINY_TREECKO),
-                PokedollShinyTreeckoBlockEntity.class
-        );
-
-        POKEDOLL_SNORUNT_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SNORUNT),
-                FabricBlockEntityTypeBuilder.create(PokedollSnoruntBlockEntity::new, ModBlocks.POKEDOLL_SNORUNT),
-                PokedollSnoruntBlockEntity.class
-        );
-        POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SNORUNT),
-                FabricBlockEntityTypeBuilder.create(PokedollShinySnoruntBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SNORUNT),
-                PokedollShinySnoruntBlockEntity.class
-        );
-
-        POKEDOLL_GLALIE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_GLALIE),
-                FabricBlockEntityTypeBuilder.create(PokedollGlalieBlockEntity::new, ModBlocks.POKEDOLL_GLALIE),
-                PokedollGlalieBlockEntity.class
-        );
-        POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_GLALIE),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyGlalieBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GLALIE),
-                PokedollShinyGlalieBlockEntity.class
-        );
-
-        POKEDOLL_SPHEAL_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SPHEAL),
-                FabricBlockEntityTypeBuilder.create(PokedollSphealBlockEntity::new, ModBlocks.POKEDOLL_SPHEAL),
-                PokedollSphealBlockEntity.class
-        );
-        POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SPHEAL),
-                FabricBlockEntityTypeBuilder.create(PokedollShinySphealBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SPHEAL),
-                PokedollShinySphealBlockEntity.class
-        );
-
-        POKEDOLL_LUVDISC_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_LUVDISC),
-                FabricBlockEntityTypeBuilder.create(PokedollLuvdiscBlockEntity::new, ModBlocks.POKEDOLL_LUVDISC),
-                PokedollLuvdiscBlockEntity.class
-        );
-        POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_LUVDISC),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyLuvdiscBlockEntity::new, ModBlocks.POKEDOLL_SHINY_LUVDISC),
-                PokedollShinyLuvdiscBlockEntity.class
-        );
-
-        POKEDOLL_RIOLU_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_RIOLU),
-                FabricBlockEntityTypeBuilder.create(PokedollRioluBlockEntity::new, ModBlocks.POKEDOLL_RIOLU),
-                PokedollRioluBlockEntity.class
-        );
-        POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_RIOLU),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyRioluBlockEntity::new, ModBlocks.POKEDOLL_SHINY_RIOLU),
-                PokedollShinyRioluBlockEntity.class
-        );
-
-        POKEDOLL_FROSLASS_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_FROSLASS),
-                FabricBlockEntityTypeBuilder.create(PokedollFroslassBlockEntity::new, ModBlocks.POKEDOLL_FROSLASS),
-                PokedollFroslassBlockEntity.class
-        );
-        POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_FROSLASS),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyFroslassBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FROSLASS),
-                PokedollShinyFroslassBlockEntity.class
-        );
-
-        POKEDOLL_FRIGIBAX_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_FRIGIBAX),
-                FabricBlockEntityTypeBuilder.create(PokedollFrigibaxBlockEntity::new, ModBlocks.POKEDOLL_FRIGIBAX),
-                PokedollFrigibaxBlockEntity.class
-        );
-        POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_FRIGIBAX),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyFrigibaxBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FRIGIBAX),
-                PokedollShinyFrigibaxBlockEntity.class
-        );
-
-        POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_ANIMATED_CUBCHOO),
-                FabricBlockEntityTypeBuilder.create(PokedollAnimatedCubchooBlockEntity::new, ModBlocks.POKEDOLL_ANIMATED_CUBCHOO),
-                PokedollAnimatedCubchooBlockEntity.class
-        );
-        POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_ANIMATED_CUBCHOO),
-                FabricBlockEntityTypeBuilder.create(PokedollShinyAnimatedCubchooBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ANIMATED_CUBCHOO),
-                PokedollShinyAnimatedCubchooBlockEntity.class
-        );
-
-        POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SNORUNT_FAMILY),
-                FabricBlockEntityTypeBuilder.create(PokedollSnoruntFamilyBlockEntity::new, ModBlocks.POKEDOLL_SNORUNT_FAMILY),
-                PokedollSnoruntFamilyBlockEntity.class
-        );
-        POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SHINY_SNORUNT_FAMILY),
-                FabricBlockEntityTypeBuilder.create(PokedollShinySnoruntFamilyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SNORUNT_FAMILY),
-                PokedollShinySnoruntFamilyBlockEntity.class
-        );
-
-        POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POKEDOLL_SKIBIDI_MEWLET),
-                FabricBlockEntityTypeBuilder.create(PokedollSkibidiMewletBlockEntity::new, ModBlocks.POKEDOLL_SKIBIDI_MEWLET),
-                PokedollSkibidiMewletBlockEntity.class
-        );
-        EISCUE_SHINY_HEAD_PILE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.EISCUE_SHINY_HEAD_PILE),
-                FabricBlockEntityTypeBuilder.create(EiscueShinyHeadpileBlockEntity::new, ModBlocks.EISCUE_SHINY_HEAD_PILE),
-                EiscueShinyHeadpileBlockEntity.class
-        );
-		A09ROBERT_FIGURINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.A09ROBERT_FIGURINE),
-				FabricBlockEntityTypeBuilder.create(A09RobertFigurineBlockEntity::new, ModBlocks.A09ROBERT_FIGURINE),
-				A09RobertFigurineBlockEntity.class
-		);
-		RED_COMMUNISM_FIGURINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.RED_COMMUNISM_FIGURINE),
-				FabricBlockEntityTypeBuilder.create(RedCommunismFigurineBlockEntity::new, ModBlocks.RED_COMMUNISM_FIGURINE),
-				RedCommunismFigurineBlockEntity.class
-		);
-		TROPSIC0_FIGURINE_BLOCK_ENTITY = registerBlockEntity(
-				new Identifier(Pokeblocks.MOD_ID, PokeIDs.TROPSIC0_FIGURINE),
-				FabricBlockEntityTypeBuilder.create(Tropsic0FigurineBlockEntity::new, ModBlocks.TROPSIC0_FIGURINE),
-				Tropsic0FigurineBlockEntity.class
-		);
-
-        FIGURINE_MIK_03_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.MIK_03_FIGURINE),
-                FabricBlockEntityTypeBuilder.create(PokedollMik03FigurineBlockEntity::new, ModBlocks.FIGURINE_MIK_03),
-                PokedollMik03FigurineBlockEntity.class
-        );
-
-        FIGURINE_POHELLO_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.POHELLO_FIGURINE),
-                FabricBlockEntityTypeBuilder.create(PokedollPohelloFigurineBlockEntity::new, ModBlocks.FIGURINE_POHELLO),
-                PokedollPohelloFigurineBlockEntity.class
-        );
-
-        FIGURINE_CHEEZYGRATE_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.FIGURINE_CHEEZYGRATE),
-                FabricBlockEntityTypeBuilder.create(PokedollCheezygrateFigurineBlockEntity::new, ModBlocks.FIGURINE_CHEEZYGRATE),
-                PokedollCheezygrateFigurineBlockEntity.class
-        );
-
-        FIGURINE_EXHS_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.FIGURINE_EXHS),
-                FabricBlockEntityTypeBuilder.create(PokedollExhsFigurineBlockEntity::new, ModBlocks.FIGURINE_EXHS),
-                PokedollExhsFigurineBlockEntity.class
-        );
-
-        FIGURINE___MORPH_BLOCK_ENTITY = registerBlockEntity(
-                new Identifier(Pokeblocks.MOD_ID, PokeIDs.FIGURINE___MORPH),
-                FabricBlockEntityTypeBuilder.create(PokedollMorphFigurineBlockEntity::new, ModBlocks.FIGURINE___MORPH),
-                PokedollMorphFigurineBlockEntity.class
-        );
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyWartortleBlockEntity>> GIGANTIC_POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_WARTORTLE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyWartortleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WARTORTLE.get()).build(null));
 
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticWashingMachineBlockEntity>> GIGANTIC_POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_WASHING_MACHINE, () -> BlockEntityType.Builder.of(PokedollGiganticWashingMachineBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WASHING_MACHINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticWooperBlockEntity>> GIGANTIC_POKEDOLL_WOOPER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_WOOPER, () -> BlockEntityType.Builder.of(PokedollGiganticWooperBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WOOPER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyWooperBlockEntity>> GIGANTIC_POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_WOOPER, () -> BlockEntityType.Builder.of(PokedollGiganticShinyWooperBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WOOPER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGastlyBlockEntity>> POKEDOLL_GASTLY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_GASTLY, () -> BlockEntityType.Builder.of(PokedollGastlyBlockEntity::new, ModBlocks.POKEDOLL_GASTLY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyGastlyBlockEntity>> POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_GASTLY, () -> BlockEntityType.Builder.of(PokedollShinyGastlyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GASTLY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGengarBlockEntity>> POKEDOLL_GENGAR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_GENGAR, () -> BlockEntityType.Builder.of(PokedollGengarBlockEntity::new, ModBlocks.POKEDOLL_GENGAR.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyGengarBlockEntity>> POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_GENGAR, () -> BlockEntityType.Builder.of(PokedollShinyGengarBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GENGAR.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollDrifloonBlockEntity>> POKEDOLL_DRIFLOON_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_DRIFLOON, () -> BlockEntityType.Builder.of(PokedollDrifloonBlockEntity::new, ModBlocks.POKEDOLL_DRIFLOON.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyDrifloonBlockEntity>> POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_DRIFLOON, () -> BlockEntityType.Builder.of(PokedollShinyDrifloonBlockEntity::new, ModBlocks.POKEDOLL_SHINY_DRIFLOON.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollRookideeBlockEntity>> POKEDOLL_ROOKIDEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_ROOKIDEE, () -> BlockEntityType.Builder.of(PokedollRookideeBlockEntity::new, ModBlocks.POKEDOLL_ROOKIDEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyRookideeBlockEntity>> POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_ROOKIDEE, () -> BlockEntityType.Builder.of(PokedollShinyRookideeBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ROOKIDEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCorvisquireBlockEntity>> POKEDOLL_CORVISQUIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CORVISQUIRE, () -> BlockEntityType.Builder.of(PokedollCorvisquireBlockEntity::new, ModBlocks.POKEDOLL_CORVISQUIRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCorvisquireBlockEntity>> POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CORVISQUIRE, () -> BlockEntityType.Builder.of(PokedollShinyCorvisquireBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CORVISQUIRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCorviknightBlockEntity>> POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CORVIKNIGHT, () -> BlockEntityType.Builder.of(PokedollCorviknightBlockEntity::new, ModBlocks.POKEDOLL_CORVIKNIGHT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCorviknightBlockEntity>> POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CORVIKNIGHT, () -> BlockEntityType.Builder.of(PokedollShinyCorviknightBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CORVIKNIGHT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollStonjournerBlockEntity>> POKEDOLL_STONJOURNER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_STONJOURNER, () -> BlockEntityType.Builder.of(PokedollStonjournerBlockEntity::new, ModBlocks.POKEDOLL_STONJOURNER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyStonjournerBlockEntity>> POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_STONJOURNER, () -> BlockEntityType.Builder.of(PokedollShinyStonjournerBlockEntity::new, ModBlocks.POKEDOLL_SHINY_STONJOURNER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCorviknightBlockEntity>> GIGANTIC_POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CORVIKNIGHT, () -> BlockEntityType.Builder.of(PokedollGiganticCorviknightBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CORVIKNIGHT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCorviknightBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCorviknightBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCorvisquireBlockEntity>> GIGANTIC_POKEDOLL_CORVISQUIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CORVISQUIRE, () -> BlockEntityType.Builder.of(PokedollGiganticCorvisquireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CORVISQUIRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCorvisquireBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCorvisquireBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticDrifloonBlockEntity>> GIGANTIC_POKEDOLL_DRIFLOON_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_DRIFLOON, () -> BlockEntityType.Builder.of(PokedollGiganticDrifloonBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_DRIFLOON.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyDrifloonBlockEntity>> GIGANTIC_POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_DRIFLOON, () -> BlockEntityType.Builder.of(PokedollGiganticShinyDrifloonBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_DRIFLOON.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticGastlyBlockEntity>> GIGANTIC_POKEDOLL_GASTLY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_GASTLY, () -> BlockEntityType.Builder.of(PokedollGiganticGastlyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GASTLY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyGastlyBlockEntity>> GIGANTIC_POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_GASTLY, () -> BlockEntityType.Builder.of(PokedollGiganticShinyGastlyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GASTLY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticGengarBlockEntity>> GIGANTIC_POKEDOLL_GENGAR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_GENGAR, () -> BlockEntityType.Builder.of(PokedollGiganticGengarBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GENGAR.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyGengarBlockEntity>> GIGANTIC_POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_GENGAR, () -> BlockEntityType.Builder.of(PokedollGiganticShinyGengarBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GENGAR.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticRookideeBlockEntity>> GIGANTIC_POKEDOLL_ROOKIDEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_ROOKIDEE, () -> BlockEntityType.Builder.of(PokedollGiganticRookideeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ROOKIDEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyRookideeBlockEntity>> GIGANTIC_POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_ROOKIDEE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyRookideeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ROOKIDEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticStonjournerBlockEntity>> GIGANTIC_POKEDOLL_STONJOURNER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_STONJOURNER, () -> BlockEntityType.Builder.of(PokedollGiganticStonjournerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_STONJOURNER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyStonjournerBlockEntity>> GIGANTIC_POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_STONJOURNER, () -> BlockEntityType.Builder.of(PokedollGiganticShinyStonjournerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_STONJOURNER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollEeveeBlockEntity>> POKEDOLL_EEVEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_EEVEE, () -> BlockEntityType.Builder.of(PokedollEeveeBlockEntity::new, ModBlocks.POKEDOLL_EEVEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyEeveeBlockEntity>> POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_EEVEE, () -> BlockEntityType.Builder.of(PokedollShinyEeveeBlockEntity::new, ModBlocks.POKEDOLL_SHINY_EEVEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSandygastBlockEntity>> POKEDOLL_SANDYGAST_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SANDYGAST, () -> BlockEntityType.Builder.of(PokedollSandygastBlockEntity::new, ModBlocks.POKEDOLL_SANDYGAST.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySandygastBlockEntity>> POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SANDYGAST, () -> BlockEntityType.Builder.of(PokedollShinySandygastBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SANDYGAST.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollPalossandBlockEntity>> POKEDOLL_PALOSSAND_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_PALOSSAND, () -> BlockEntityType.Builder.of(PokedollPalossandBlockEntity::new, ModBlocks.POKEDOLL_PALOSSAND.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyPalossandBlockEntity>> POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_PALOSSAND, () -> BlockEntityType.Builder.of(PokedollShinyPalossandBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PALOSSAND.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGholdengoBlockEntity>> POKEDOLL_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollGholdengoBlockEntity::new, ModBlocks.POKEDOLL_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyGholdengoBlockEntity>> POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollShinyGholdengoBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollNetheriteGholdengoBlockEntity>> POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_NETHERITE_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollNetheriteGholdengoBlockEntity::new, ModBlocks.POKEDOLL_NETHERITE_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyNetheriteGholdengoBlockEntity>> POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_NETHERITE_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollShinyNetheriteGholdengoBlockEntity::new, ModBlocks.POKEDOLL_SHINY_NETHERITE_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticEeveeBlockEntity>> GIGANTIC_POKEDOLL_EEVEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_EEVEE, () -> BlockEntityType.Builder.of(PokedollGiganticEeveeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_EEVEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyEeveeBlockEntity>> GIGANTIC_POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_EEVEE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyEeveeBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_EEVEE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticGholdengoBlockEntity>> GIGANTIC_POKEDOLL_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollGiganticGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyGholdengoBlockEntity>> GIGANTIC_POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollGiganticShinyGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticNetheriteGholdengoBlockEntity>> GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollGiganticNetheriteGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyNetheriteGholdengoBlockEntity>> GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO, () -> BlockEntityType.Builder.of(PokedollGiganticShinyNetheriteGholdengoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticPalossandBlockEntity>> GIGANTIC_POKEDOLL_PALOSSAND_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_PALOSSAND, () -> BlockEntityType.Builder.of(PokedollGiganticPalossandBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PALOSSAND.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyPalossandBlockEntity>> GIGANTIC_POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_PALOSSAND, () -> BlockEntityType.Builder.of(PokedollGiganticShinyPalossandBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PALOSSAND.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSandygastBlockEntity>> GIGANTIC_POKEDOLL_SANDYGAST_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SANDYGAST, () -> BlockEntityType.Builder.of(PokedollGiganticSandygastBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SANDYGAST.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySandygastBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SANDYGAST, () -> BlockEntityType.Builder.of(PokedollGiganticShinySandygastBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SANDYGAST.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShellderBlockEntity>> POKEDOLL_SHELLDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHELLDER, () -> BlockEntityType.Builder.of(PokedollShellderBlockEntity::new, ModBlocks.POKEDOLL_SHELLDER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyShellderBlockEntity>> POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SHELLDER, () -> BlockEntityType.Builder.of(PokedollShinyShellderBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SHELLDER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCloysterBlockEntity>> POKEDOLL_CLOYSTER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CLOYSTER, () -> BlockEntityType.Builder.of(PokedollCloysterBlockEntity::new, ModBlocks.POKEDOLL_CLOYSTER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCloysterBlockEntity>> POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CLOYSTER, () -> BlockEntityType.Builder.of(PokedollShinyCloysterBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CLOYSTER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollWailmerBlockEntity>> POKEDOLL_WAILMER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_WAILMER, () -> BlockEntityType.Builder.of(PokedollWailmerBlockEntity::new, ModBlocks.POKEDOLL_WAILMER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyWailmerBlockEntity>> POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_WAILMER, () -> BlockEntityType.Builder.of(PokedollShinyWailmerBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WAILMER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollWailordBlockEntity>> POKEDOLL_WAILORD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_WAILORD, () -> BlockEntityType.Builder.of(PokedollWailordBlockEntity::new, ModBlocks.POKEDOLL_WAILORD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyWailordBlockEntity>> POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_WAILORD, () -> BlockEntityType.Builder.of(PokedollShinyWailordBlockEntity::new, ModBlocks.POKEDOLL_SHINY_WAILORD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollTropiusBlockEntity>> POKEDOLL_TROPIUS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_TROPIUS, () -> BlockEntityType.Builder.of(PokedollTropiusBlockEntity::new, ModBlocks.POKEDOLL_TROPIUS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyTropiusBlockEntity>> POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_TROPIUS, () -> BlockEntityType.Builder.of(PokedollShinyTropiusBlockEntity::new, ModBlocks.POKEDOLL_SHINY_TROPIUS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollKyogreBlockEntity>> POKEDOLL_KYOGRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_KYOGRE, () -> BlockEntityType.Builder.of(PokedollKyogreBlockEntity::new, ModBlocks.POKEDOLL_KYOGRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyKyogreBlockEntity>> POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_KYOGRE, () -> BlockEntityType.Builder.of(PokedollShinyKyogreBlockEntity::new, ModBlocks.POKEDOLL_SHINY_KYOGRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCloysterBlockEntity>> GIGANTIC_POKEDOLL_CLOYSTER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CLOYSTER, () -> BlockEntityType.Builder.of(PokedollGiganticCloysterBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CLOYSTER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCloysterBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CLOYSTER, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCloysterBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CLOYSTER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticKyogreBlockEntity>> GIGANTIC_POKEDOLL_KYOGRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_KYOGRE, () -> BlockEntityType.Builder.of(PokedollGiganticKyogreBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_KYOGRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyKyogreBlockEntity>> GIGANTIC_POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_KYOGRE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyKyogreBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_KYOGRE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShellderBlockEntity>> GIGANTIC_POKEDOLL_SHELLDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHELLDER, () -> BlockEntityType.Builder.of(PokedollGiganticShellderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHELLDER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyShellderBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SHELLDER, () -> BlockEntityType.Builder.of(PokedollGiganticShinyShellderBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SHELLDER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticTropiusBlockEntity>> GIGANTIC_POKEDOLL_TROPIUS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_TROPIUS, () -> BlockEntityType.Builder.of(PokedollGiganticTropiusBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_TROPIUS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyTropiusBlockEntity>> GIGANTIC_POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_TROPIUS, () -> BlockEntityType.Builder.of(PokedollGiganticShinyTropiusBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_TROPIUS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticWailmerBlockEntity>> GIGANTIC_POKEDOLL_WAILMER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_WAILMER, () -> BlockEntityType.Builder.of(PokedollGiganticWailmerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WAILMER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyWailmerBlockEntity>> GIGANTIC_POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_WAILMER, () -> BlockEntityType.Builder.of(PokedollGiganticShinyWailmerBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WAILMER.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticWailordBlockEntity>> GIGANTIC_POKEDOLL_WAILORD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_WAILORD, () -> BlockEntityType.Builder.of(PokedollGiganticWailordBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_WAILORD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyWailordBlockEntity>> GIGANTIC_POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_WAILORD, () -> BlockEntityType.Builder.of(PokedollGiganticShinyWailordBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_WAILORD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticMarshadowBlockEntity>> GIGANTIC_POKEDOLL_MARSHADOW_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_MARSHADOW, () -> BlockEntityType.Builder.of(PokedollGiganticMarshadowBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MARSHADOW.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyMarshadowBlockEntity>> GIGANTIC_POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_MARSHADOW, () -> BlockEntityType.Builder.of(PokedollGiganticShinyMarshadowBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MARSHADOW.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticMarshadowZenithBlockEntity>> GIGANTIC_POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_MARSHADOW_ZENITH, () -> BlockEntityType.Builder.of(PokedollGiganticMarshadowZenithBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MARSHADOW_ZENITH.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyMarshadowZenithBlockEntity>> GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH, () -> BlockEntityType.Builder.of(PokedollGiganticShinyMarshadowZenithBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticPhantumpBlockEntity>> GIGANTIC_POKEDOLL_PHANTUMP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_PHANTUMP, () -> BlockEntityType.Builder.of(PokedollGiganticPhantumpBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PHANTUMP.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyPhantumpBlockEntity>> GIGANTIC_POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_PHANTUMP, () -> BlockEntityType.Builder.of(PokedollGiganticShinyPhantumpBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PHANTUMP.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticPumpkabooBlockEntity>> GIGANTIC_POKEDOLL_PUMPKABOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_PUMPKABOO, () -> BlockEntityType.Builder.of(PokedollGiganticPumpkabooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PUMPKABOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyPumpkabooBlockEntity>> GIGANTIC_POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_PUMPKABOO, () -> BlockEntityType.Builder.of(PokedollGiganticShinyPumpkabooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PUMPKABOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticTrevenantBlockEntity>> GIGANTIC_POKEDOLL_TREVENANT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_TREVENANT, () -> BlockEntityType.Builder.of(PokedollGiganticTrevenantBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_TREVENANT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyTrevenantBlockEntity>> GIGANTIC_POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_TREVENANT, () -> BlockEntityType.Builder.of(PokedollGiganticShinyTrevenantBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_TREVENANT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticBellossomBlockEntity>> GIGANTIC_POKEDOLL_BELLOSSOM_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_BELLOSSOM, () -> BlockEntityType.Builder.of(PokedollGiganticBellossomBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BELLOSSOM.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyBellossomBlockEntity>> GIGANTIC_POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_BELLOSSOM, () -> BlockEntityType.Builder.of(PokedollGiganticShinyBellossomBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BELLOSSOM.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticMimikyuBlockEntity>> GIGANTIC_POKEDOLL_MIMIKYU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_MIMIKYU, () -> BlockEntityType.Builder.of(PokedollGiganticMimikyuBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_MIMIKYU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyMimikyuBlockEntity>> GIGANTIC_POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_MIMIKYU, () -> BlockEntityType.Builder.of(PokedollGiganticShinyMimikyuBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_MIMIKYU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticRowletBlockEntity>> GIGANTIC_POKEDOLL_ROWLET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_ROWLET, () -> BlockEntityType.Builder.of(PokedollGiganticRowletBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_ROWLET.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyRowletBlockEntity>> GIGANTIC_POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_ROWLET, () -> BlockEntityType.Builder.of(PokedollGiganticShinyRowletBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_ROWLET.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticBearticBlockEntity>> GIGANTIC_POKEDOLL_BEARTIC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_BEARTIC, () -> BlockEntityType.Builder.of(PokedollGiganticBearticBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_BEARTIC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyBearticBlockEntity>> GIGANTIC_POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_BEARTIC, () -> BlockEntityType.Builder.of(PokedollGiganticShinyBearticBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_BEARTIC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCetoddleBlockEntity>> GIGANTIC_POKEDOLL_CETODDLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CETODDLE, () -> BlockEntityType.Builder.of(PokedollGiganticCetoddleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CETODDLE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCetoddleBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CETODDLE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCetoddleBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CETODDLE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticCubchooBlockEntity>> GIGANTIC_POKEDOLL_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollGiganticCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CUBCHOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyCubchooBlockEntity>> GIGANTIC_POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollGiganticShinyCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CUBCHOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticAnimatedCubchooBlockEntity>> GIGANTIC_POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_ANIMATED_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollGiganticAnimatedCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_CUBCHOO_ANIMATED.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyAnimatedCubchooBlockEntity>> GIGANTIC_POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_ANIMATED_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollGiganticShinyAnimatedCubchooBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_CUBCHOO_ANIMATED.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticDelibirdBlockEntity>> GIGANTIC_POKEDOLL_DELIBIRD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_DELIBIRD, () -> BlockEntityType.Builder.of(PokedollGiganticDelibirdBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_DELIBIRD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyDelibirdBlockEntity>> GIGANTIC_POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_DELIBIRD, () -> BlockEntityType.Builder.of(PokedollGiganticShinyDelibirdBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_DELIBIRD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticEiscueBlockEntity>> GIGANTIC_POKEDOLL_EISCUE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_EISCUE, () -> BlockEntityType.Builder.of(PokedollGiganticEiscueBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_EISCUE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyEiscueBlockEntity>> GIGANTIC_POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_EISCUE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyEiscueBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_EISCUE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticFrigibaxBlockEntity>> GIGANTIC_POKEDOLL_FRIGIBAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_FRIGIBAX, () -> BlockEntityType.Builder.of(PokedollGiganticFrigibaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FRIGIBAX.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyFrigibaxBlockEntity>> GIGANTIC_POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_FRIGIBAX, () -> BlockEntityType.Builder.of(PokedollGiganticShinyFrigibaxBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FRIGIBAX.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticFroslassBlockEntity>> GIGANTIC_POKEDOLL_FROSLASS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_FROSLASS, () -> BlockEntityType.Builder.of(PokedollGiganticFroslassBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_FROSLASS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyFroslassBlockEntity>> GIGANTIC_POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_FROSLASS, () -> BlockEntityType.Builder.of(PokedollGiganticShinyFroslassBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_FROSLASS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticGlalieBlockEntity>> GIGANTIC_POKEDOLL_GLALIE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_GLALIE, () -> BlockEntityType.Builder.of(PokedollGiganticGlalieBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_GLALIE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyGlalieBlockEntity>> GIGANTIC_POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_GLALIE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyGlalieBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_GLALIE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticHeadpileBlockEntity>> GIGANTIC_EISCUE_HEAD_PILE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_EISCUE_HEAD_PILE, () -> BlockEntityType.Builder.of(PokedollGiganticHeadpileBlockEntity::new, ModBlocks.GIGANTIC_EISCUE_HEAD_PILE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyHeadpileBlockEntity>> GIGANTIC_SHINY_EISCUE_HEAD_PILE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_EISCUE_SHINY_HEAD_PILE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyHeadpileBlockEntity::new, ModBlocks.GIGANTIC_EISCUE_SHINY_HEAD_PILE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticLuvdiscBlockEntity>> GIGANTIC_POKEDOLL_LUVDISC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_LUVDISC, () -> BlockEntityType.Builder.of(PokedollGiganticLuvdiscBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_LUVDISC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyLuvdiscBlockEntity>> GIGANTIC_POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_LUVDISC, () -> BlockEntityType.Builder.of(PokedollGiganticShinyLuvdiscBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_LUVDISC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticNoiceBlockEntity>> GIGANTIC_POKEDOLL_NOICE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_EISCUE_NOICE, () -> BlockEntityType.Builder.of(PokedollGiganticNoiceBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_EISCUE_NOICE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyNoiceBlockEntity>> GIGANTIC_POKEDOLL_SHINY_NOICE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_EISCUE_NOICE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyNoiceBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_EISCUE_NOICE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticPiloswineBlockEntity>> GIGANTIC_POKEDOLL_PILOSWINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_PILOSWINE, () -> BlockEntityType.Builder.of(PokedollGiganticPiloswineBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_PILOSWINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyPiloswineBlockEntity>> GIGANTIC_POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_PILOSWINE, () -> BlockEntityType.Builder.of(PokedollGiganticShinyPiloswineBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_PILOSWINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticRioluBlockEntity>> GIGANTIC_POKEDOLL_RIOLU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_RIOLU, () -> BlockEntityType.Builder.of(PokedollGiganticRioluBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_RIOLU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyRioluBlockEntity>> GIGANTIC_POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_RIOLU, () -> BlockEntityType.Builder.of(PokedollGiganticShinyRioluBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_RIOLU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSnoruntBlockEntity>> GIGANTIC_POKEDOLL_SNORUNT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SNORUNT, () -> BlockEntityType.Builder.of(PokedollGiganticSnoruntBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SNORUNT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySnoruntBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SNORUNT, () -> BlockEntityType.Builder.of(PokedollGiganticShinySnoruntBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SNORUNT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSnoruntFamilyBlockEntity>> GIGANTIC_POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SNORUNT_FAMILY, () -> BlockEntityType.Builder.of(PokedollGiganticSnoruntFamilyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SNORUNT_FAMILY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySnoruntFamilyBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY, () -> BlockEntityType.Builder.of(PokedollGiganticShinySnoruntFamilyBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSphealBlockEntity>> GIGANTIC_POKEDOLL_SPHEAL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SPHEAL, () -> BlockEntityType.Builder.of(PokedollGiganticSphealBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SPHEAL.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinySphealBlockEntity>> GIGANTIC_POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_SPHEAL, () -> BlockEntityType.Builder.of(PokedollGiganticShinySphealBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_SPHEAL.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticTreeckoBlockEntity>> GIGANTIC_POKEDOLL_TREECKO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_TREECKO, () -> BlockEntityType.Builder.of(PokedollGiganticTreeckoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_TREECKO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticShinyTreeckoBlockEntity>> GIGANTIC_POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SHINY_TREECKO, () -> BlockEntityType.Builder.of(PokedollGiganticShinyTreeckoBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SHINY_TREECKO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGiganticSkibidiMewletBlockEntity>> GIGANTIC_POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.GIGANTIC_POKEDOLL_SKIBIDI_MEWLET, () -> BlockEntityType.Builder.of(PokedollGiganticSkibidiMewletBlockEntity::new, ModBlocks.GIGANTIC_POKEDOLL_SKIBIDI_MEWLET.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollPhantumpBlockEntity>> POKEDOLL_PHANTUMP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_PHANTUMP, () -> BlockEntityType.Builder.of(PokedollPhantumpBlockEntity::new, ModBlocks.POKEDOLL_PHANTUMP.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyPhantumpBlockEntity>> POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_PHANTUMP, () -> BlockEntityType.Builder.of(PokedollShinyPhantumpBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PHANTUMP.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollPumpkabooBlockEntity>> POKEDOLL_PUMPKABOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_PUMPKABOO, () -> BlockEntityType.Builder.of(PokedollPumpkabooBlockEntity::new, ModBlocks.POKEDOLL_PUMPKABOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyPumpkabooBlockEntity>> POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_PUMPKABOO, () -> BlockEntityType.Builder.of(PokedollShinyPumpkabooBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PUMPKABOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollTrevenantBlockEntity>> POKEDOLL_TREVENANT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_TREVENANT, () -> BlockEntityType.Builder.of(PokedollTrevenantBlockEntity::new, ModBlocks.POKEDOLL_TREVENANT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyTrevenantBlockEntity>> POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_TREVENANT, () -> BlockEntityType.Builder.of(PokedollShinyTrevenantBlockEntity::new, ModBlocks.POKEDOLL_SHINY_TREVENANT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMarshadowBlockEntity>> POKEDOLL_MARSHADOW_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_MARSHADOW, () -> BlockEntityType.Builder.of(PokedollMarshadowBlockEntity::new, ModBlocks.POKEDOLL_MARSHADOW.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyMarshadowBlockEntity>> POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_MARSHADOW, () -> BlockEntityType.Builder.of(PokedollShinyMarshadowBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MARSHADOW.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMarshadowZenithBlockEntity>> POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_MARSHADOW_ZENITH, () -> BlockEntityType.Builder.of(PokedollMarshadowZenithBlockEntity::new, ModBlocks.POKEDOLL_MARSHADOW_ZENITH.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyMarshadowZenithBlockEntity>> POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_MARSHADOW_ZENITH, () -> BlockEntityType.Builder.of(PokedollShinyMarshadowZenithBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MARSHADOW_ZENITH.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollBellossomBlockEntity>> POKEDOLL_BELLOSSOM_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_BELLOSSOM, () -> BlockEntityType.Builder.of(PokedollBellossomBlockEntity::new, ModBlocks.POKEDOLL_BELLOSSOM.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyBellossomBlockEntity>> POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_BELLOSSOM, () -> BlockEntityType.Builder.of(PokedollShinyBellossomBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BELLOSSOM.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollRowletBlockEntity>> POKEDOLL_ROWLET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_ROWLET, () -> BlockEntityType.Builder.of(PokedollRowletBlockEntity::new, ModBlocks.POKEDOLL_ROWLET.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyRowletBlockEntity>> POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_ROWLET, () -> BlockEntityType.Builder.of(PokedollShinyRowletBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ROWLET.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMimikyuBlockEntity>> POKEDOLL_MIMIKYU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_MIMIKYU, () -> BlockEntityType.Builder.of(PokedollMimikyuBlockEntity::new, ModBlocks.POKEDOLL_MIMIKYU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyMimikyuBlockEntity>> POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_MIMIKYU, () -> BlockEntityType.Builder.of(PokedollShinyMimikyuBlockEntity::new, ModBlocks.POKEDOLL_SHINY_MIMIKYU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollPiloswineBlockEntity>> POKEDOLL_PILOSWINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_PILOSWINE, () -> BlockEntityType.Builder.of(PokedollPiloswineBlockEntity::new, ModBlocks.POKEDOLL_PILOSWINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyPiloswineBlockEntity>> POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_PILOSWINE, () -> BlockEntityType.Builder.of(PokedollShinyPiloswineBlockEntity::new, ModBlocks.POKEDOLL_SHINY_PILOSWINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCubchooBlockEntity>> POKEDOLL_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollCubchooBlockEntity::new, ModBlocks.POKEDOLL_CUBCHOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCubchooBlockEntity>> POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollShinyCubchooBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CUBCHOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollBearticBlockEntity>> POKEDOLL_BEARTIC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_BEARTIC, () -> BlockEntityType.Builder.of(PokedollBearticBlockEntity::new, ModBlocks.POKEDOLL_BEARTIC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyBearticBlockEntity>> POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_BEARTIC, () -> BlockEntityType.Builder.of(PokedollShinyBearticBlockEntity::new, ModBlocks.POKEDOLL_SHINY_BEARTIC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollEiscueBlockEntity>> POKEDOLL_EISCUE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_EISCUE, () -> BlockEntityType.Builder.of(PokedollEiscueBlockEntity::new, ModBlocks.POKEDOLL_EISCUE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyEiscueBlockEntity>> POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_EISCUE, () -> BlockEntityType.Builder.of(PokedollShinyEiscueBlockEntity::new, ModBlocks.POKEDOLL_SHINY_EISCUE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollNoiceBlockEntity>> POKEDOLL_EISCUE_NOICE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_EISCUE_NOICE, () -> BlockEntityType.Builder.of(PokedollNoiceBlockEntity::new, ModBlocks.POKEDOLL_NOICE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyNoiceBlockEntity>> POKEDOLL_SHINY_EISCUE_NOICE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_EISCUE_NOICE, () -> BlockEntityType.Builder.of(PokedollShinyNoiceBlockEntity::new, ModBlocks.POKEDOLL_SHINY_NOICE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EiscueHeadpileBlockEntity>> EISCUE_HEAD_PILE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.EISCUE_HEAD_PILE, () -> BlockEntityType.Builder.of(EiscueHeadpileBlockEntity::new, ModBlocks.EISCUE_HEAD_PILE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCetoddleBlockEntity>> POKEDOLL_CETODDLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_CETODDLE, () -> BlockEntityType.Builder.of(PokedollCetoddleBlockEntity::new, ModBlocks.POKEDOLL_CETODDLE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyCetoddleBlockEntity>> POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_CETODDLE, () -> BlockEntityType.Builder.of(PokedollShinyCetoddleBlockEntity::new, ModBlocks.POKEDOLL_SHINY_CETODDLE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollLuvdiscCushionBlockEntity>> POKEDOLL_LUVDISC_CUSHION_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.LUVDISC_CUSHION, () -> BlockEntityType.Builder.of(PokedollLuvdiscCushionBlockEntity::new, ModBlocks.POKEDOLL_LUVDISC_CUSHION.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollDelibirdBlockEntity>> POKEDOLL_DELIBIRD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_DELIBIRD, () -> BlockEntityType.Builder.of(PokedollDelibirdBlockEntity::new, ModBlocks.POKEDOLL_DELIBIRD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyDelibirdBlockEntity>> POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_DELIBIRD, () -> BlockEntityType.Builder.of(PokedollShinyDelibirdBlockEntity::new, ModBlocks.POKEDOLL_SHINY_DELIBIRD.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollTreeckoBlockEntity>> POKEDOLL_TREECKO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_TREECKO, () -> BlockEntityType.Builder.of(PokedollTreeckoBlockEntity::new, ModBlocks.POKEDOLL_TREECKO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyTreeckoBlockEntity>> POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_TREECKO, () -> BlockEntityType.Builder.of(PokedollShinyTreeckoBlockEntity::new, ModBlocks.POKEDOLL_SHINY_TREECKO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSnoruntBlockEntity>> POKEDOLL_SNORUNT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SNORUNT, () -> BlockEntityType.Builder.of(PokedollSnoruntBlockEntity::new, ModBlocks.POKEDOLL_SNORUNT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySnoruntBlockEntity>> POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SNORUNT, () -> BlockEntityType.Builder.of(PokedollShinySnoruntBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SNORUNT.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollGlalieBlockEntity>> POKEDOLL_GLALIE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_GLALIE, () -> BlockEntityType.Builder.of(PokedollGlalieBlockEntity::new, ModBlocks.POKEDOLL_GLALIE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyGlalieBlockEntity>> POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_GLALIE, () -> BlockEntityType.Builder.of(PokedollShinyGlalieBlockEntity::new, ModBlocks.POKEDOLL_SHINY_GLALIE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSphealBlockEntity>> POKEDOLL_SPHEAL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SPHEAL, () -> BlockEntityType.Builder.of(PokedollSphealBlockEntity::new, ModBlocks.POKEDOLL_SPHEAL.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySphealBlockEntity>> POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SPHEAL, () -> BlockEntityType.Builder.of(PokedollShinySphealBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SPHEAL.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollLuvdiscBlockEntity>> POKEDOLL_LUVDISC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_LUVDISC, () -> BlockEntityType.Builder.of(PokedollLuvdiscBlockEntity::new, ModBlocks.POKEDOLL_LUVDISC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyLuvdiscBlockEntity>> POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_LUVDISC, () -> BlockEntityType.Builder.of(PokedollShinyLuvdiscBlockEntity::new, ModBlocks.POKEDOLL_SHINY_LUVDISC.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollRioluBlockEntity>> POKEDOLL_RIOLU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_RIOLU, () -> BlockEntityType.Builder.of(PokedollRioluBlockEntity::new, ModBlocks.POKEDOLL_RIOLU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyRioluBlockEntity>> POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_RIOLU, () -> BlockEntityType.Builder.of(PokedollShinyRioluBlockEntity::new, ModBlocks.POKEDOLL_SHINY_RIOLU.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollFroslassBlockEntity>> POKEDOLL_FROSLASS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_FROSLASS, () -> BlockEntityType.Builder.of(PokedollFroslassBlockEntity::new, ModBlocks.POKEDOLL_FROSLASS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyFroslassBlockEntity>> POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_FROSLASS, () -> BlockEntityType.Builder.of(PokedollShinyFroslassBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FROSLASS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollFrigibaxBlockEntity>> POKEDOLL_FRIGIBAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_FRIGIBAX, () -> BlockEntityType.Builder.of(PokedollFrigibaxBlockEntity::new, ModBlocks.POKEDOLL_FRIGIBAX.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyFrigibaxBlockEntity>> POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_FRIGIBAX, () -> BlockEntityType.Builder.of(PokedollShinyFrigibaxBlockEntity::new, ModBlocks.POKEDOLL_SHINY_FRIGIBAX.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollAnimatedCubchooBlockEntity>> POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_ANIMATED_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollAnimatedCubchooBlockEntity::new, ModBlocks.POKEDOLL_ANIMATED_CUBCHOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinyAnimatedCubchooBlockEntity>> POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_ANIMATED_CUBCHOO, () -> BlockEntityType.Builder.of(PokedollShinyAnimatedCubchooBlockEntity::new, ModBlocks.POKEDOLL_SHINY_ANIMATED_CUBCHOO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSnoruntFamilyBlockEntity>> POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SNORUNT_FAMILY, () -> BlockEntityType.Builder.of(PokedollSnoruntFamilyBlockEntity::new, ModBlocks.POKEDOLL_SNORUNT_FAMILY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollShinySnoruntFamilyBlockEntity>> POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SHINY_SNORUNT_FAMILY, () -> BlockEntityType.Builder.of(PokedollShinySnoruntFamilyBlockEntity::new, ModBlocks.POKEDOLL_SHINY_SNORUNT_FAMILY.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollSkibidiMewletBlockEntity>> POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POKEDOLL_SKIBIDI_MEWLET, () -> BlockEntityType.Builder.of(PokedollSkibidiMewletBlockEntity::new, ModBlocks.POKEDOLL_SKIBIDI_MEWLET.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EiscueShinyHeadpileBlockEntity>> EISCUE_SHINY_HEAD_PILE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.EISCUE_SHINY_HEAD_PILE, () -> BlockEntityType.Builder.of(EiscueShinyHeadpileBlockEntity::new, ModBlocks.EISCUE_SHINY_HEAD_PILE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<A09RobertFigurineBlockEntity>> A09ROBERT_FIGURINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.A09ROBERT_FIGURINE, () -> BlockEntityType.Builder.of(A09RobertFigurineBlockEntity::new, ModBlocks.A09ROBERT_FIGURINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<RedCommunismFigurineBlockEntity>> RED_COMMUNISM_FIGURINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.RED_COMMUNISM_FIGURINE, () -> BlockEntityType.Builder.of(RedCommunismFigurineBlockEntity::new, ModBlocks.RED_COMMUNISM_FIGURINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<Tropsic0FigurineBlockEntity>> TROPSIC0_FIGURINE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.TROPSIC0_FIGURINE, () -> BlockEntityType.Builder.of(Tropsic0FigurineBlockEntity::new, ModBlocks.TROPSIC0_FIGURINE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMik03FigurineBlockEntity>> FIGURINE_MIK_03_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.MIK_03_FIGURINE, () -> BlockEntityType.Builder.of(PokedollMik03FigurineBlockEntity::new, ModBlocks.FIGURINE_MIK_03.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollPohelloFigurineBlockEntity>> FIGURINE_POHELLO_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.POHELLO_FIGURINE, () -> BlockEntityType.Builder.of(PokedollPohelloFigurineBlockEntity::new, ModBlocks.FIGURINE_POHELLO.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollCheezygrateFigurineBlockEntity>> FIGURINE_CHEEZYGRATE_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.FIGURINE_CHEEZYGRATE, () -> BlockEntityType.Builder.of(PokedollCheezygrateFigurineBlockEntity::new, ModBlocks.FIGURINE_CHEEZYGRATE.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollExhsFigurineBlockEntity>> FIGURINE_EXHS_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.FIGURINE_EXHS, () -> BlockEntityType.Builder.of(PokedollExhsFigurineBlockEntity::new, ModBlocks.FIGURINE_EXHS.get()).build(null));
+
+	public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PokedollMorphFigurineBlockEntity>> FIGURINE___MORPH_BLOCK_ENTITY =
+			BLOCK_ENTITIES.register(PokeIDs.FIGURINE___MORPH, () -> BlockEntityType.Builder.of(PokedollMorphFigurineBlockEntity::new, ModBlocks.FIGURINE___MORPH.get()).build(null));
+
+	public static void register(IEventBus modEventBus) {
+		BLOCK_ENTITIES.register(modEventBus);
+		// Register class -> type mappings after registration
+		modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent event) -> {
+			event.enqueueWork(ModBlockEntities::registerTypeMapping);
+		});
+		Pokeblocks.LOGGER.info("Registering ModBlockEntities for " + Pokeblocks.MOD_ID);
 	}
 
-	private static <T extends BlockEntity> BlockEntityType<T> registerBlockEntity(Identifier id, FabricBlockEntityTypeBuilder<T> builder, Class<T> blockEntityClass) {
-		BlockEntityType<T> blockEntityType = Registry.register(Registries.BLOCK_ENTITY_TYPE, id, builder.build());
-		BlockEntityTypeRegistry.register(blockEntityClass, blockEntityType);
-		return blockEntityType;
+	private static void registerTypeMapping() {
+		BlockEntityTypeRegistry.register(PokedollCalyrexBlockEntity.class, POKEDOLL_CALYREX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCalyrexBlockEntity.class, POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCalyrexAnimatedBlockEntity.class, POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCalyrexAnimatedBlockEntity.class, POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollBulbasaurBlockEntity.class, POKEDOLL_BULBASAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyBulbasaurBlockEntity.class, POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollBulbasaurPosedBlockEntity.class, POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyBulbasaurPosedBlockEntity.class, POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSquirtleBlockEntity.class, POKEDOLL_SQUIRTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySquirtleBlockEntity.class, POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCharmanderBlockEntity.class, POKEDOLL_CHARMANDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCharmanderBlockEntity.class, POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollLickitungBlockEntity.class, POKEDOLL_LICKITUNG_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyLickitungBlockEntity.class, POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMareepBlockEntity.class, POKEDOLL_MAREEP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyMareepBlockEntity.class, POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollFlaaffyBlockEntity.class, POKEDOLL_FLAAFFY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyFlaaffyBlockEntity.class, POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSmolivBlockEntity.class, POKEDOLL_SMOLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySmolivBlockEntity.class, POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollDollivBlockEntity.class, POKEDOLL_DOLLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyDollivBlockEntity.class, POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollArbolivaBlockEntity.class, POKEDOLL_ARBOLIVA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyArbolivaBlockEntity.class, POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollWashingMachineBlockEntity.class, POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSnorlaxBlockEntity.class, POKEDOLL_SNORLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySnorlaxBlockEntity.class, POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollAmpharosBlockEntity.class, POKEDOLL_AMPHAROS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyAmpharosBlockEntity.class, POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSentretBlockEntity.class, POKEDOLL_SENTRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySentretBlockEntity.class, POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollFurretBlockEntity.class, POKEDOLL_FURRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyFurretBlockEntity.class, POKEDOLL_SHINY_FURRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollApplinBasketBlockEntity.class, POKEDOLL_APPLIN_BASKET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyApplinBasketBlockEntity.class, POKEDOLL_SHINY_APPLIN_BASKET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMunchlaxBlockEntity.class, POKEDOLL_MUNCHLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyMunchlaxBlockEntity.class, POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollRabscaBlockEntity.class, POKEDOLL_RABSCA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyRabscaBlockEntity.class, POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollRellorBlockEntity.class, POKEDOLL_RELLOR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyRellorBlockEntity.class, POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollWartortleBlockEntity.class, POKEDOLL_WARTORTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyWartortleBlockEntity.class, POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSableyeBlockEntity.class, POKEDOLL_SABLEYE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySableyeBlockEntity.class, POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollAbsolBlockEntity.class, POKEDOLL_ABSOL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyAbsolBlockEntity.class, POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollHappinyBlockEntity.class, POKEDOLL_HAPPINY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyHappinyBlockEntity.class, POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollIvysaurBlockEntity.class, POKEDOLL_IVYSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyIvysaurBlockEntity.class, POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollVenusaurBlockEntity.class, POKEDOLL_VENUSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyVenusaurBlockEntity.class, POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollAiruhseaFigurineBlockEntity.class, POKEDOLL_AIRUHSEA_FIGURINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollDamorgoFigurineBlockEntity.class, POKEDOLL_DAMORGO_FIGURINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollDoncheadleFigurineBlockEntity.class, POKEDOLL_DONCHEADLE_FIGURINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMagikarpFishbowlBlockEntity.class, POKEDOLL_MAGIKARP_FISHBOWL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyMagikarpFishbowlBlockEntity.class, POKEDOLL_SHINY_MAGIKARP_FISHBOWL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollPokemonTrophyBlockEntity.class, POKEDOLL_POKEMON_TROPHY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollBlastoiseBlockEntity.class, POKEDOLL_BLASTOISE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyBlastoiseBlockEntity.class, POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSwinubBlockEntity.class, POKEDOLL_SWINUB_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySwinubBlockEntity.class, POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollWooperBlockEntity.class, POKEDOLL_WOOPER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyWooperBlockEntity.class, POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollQuagsireBlockEntity.class, POKEDOLL_QUAGSIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyQuagsireBlockEntity.class, POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticAbsolBlockEntity.class, GIGANTIC_POKEDOLL_ABSOL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyAbsolBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_ABSOL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticAmpharosBlockEntity.class, GIGANTIC_POKEDOLL_AMPHAROS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyAmpharosBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_AMPHAROS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticArbolivaBlockEntity.class, GIGANTIC_POKEDOLL_ARBOLIVA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyArbolivaBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_ARBOLIVA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticBlastoiseBlockEntity.class, GIGANTIC_POKEDOLL_BLASTOISE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyBlastoiseBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_BLASTOISE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticBulbasaurBlockEntity.class, GIGANTIC_POKEDOLL_BULBASAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticBulbasaurPosedBlockEntity.class, GIGANTIC_POKEDOLL_BULBASAUR_POSED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyBulbasaurBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_BULBASAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyBulbasaurPosedBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_BULBASAUR_POSED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCalyrexBlockEntity.class, GIGANTIC_POKEDOLL_CALYREX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCalyrexBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CALYREX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCalyrexAnimatedBlockEntity.class, GIGANTIC_POKEDOLL_CALYREX_ANIMATED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCalyrexAnimatedBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CALYREX_ANIMATED_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCharmanderBlockEntity.class, GIGANTIC_POKEDOLL_CHARMANDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCharmanderBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CHARMANDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticDollivBlockEntity.class, GIGANTIC_POKEDOLL_DOLLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyDollivBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_DOLLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticFlaaffyBlockEntity.class, GIGANTIC_POKEDOLL_FLAAFFY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyFlaaffyBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_FLAAFFY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticFurretBlockEntity.class, GIGANTIC_POKEDOLL_FURRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyFurretBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_FURRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticHappinyBlockEntity.class, GIGANTIC_POKEDOLL_HAPPINY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyHappinyBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_HAPPINY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticIvysaurBlockEntity.class, GIGANTIC_POKEDOLL_IVYSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyIvysaurBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_IVYSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticLickitungBlockEntity.class, GIGANTIC_POKEDOLL_LICKITUNG_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyLickitungBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_LICKITUNG_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticMareepBlockEntity.class, GIGANTIC_POKEDOLL_MAREEP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyMareepBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_MAREEP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticMunchlaxBlockEntity.class, GIGANTIC_POKEDOLL_MUNCHLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyMunchlaxBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_MUNCHLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticQuagsireBlockEntity.class, GIGANTIC_POKEDOLL_QUAGSIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyQuagsireBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_QUAGSIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticRabscaBlockEntity.class, GIGANTIC_POKEDOLL_RABSCA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyRabscaBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_RABSCA_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticRellorBlockEntity.class, GIGANTIC_POKEDOLL_RELLOR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyRellorBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_RELLOR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSableyeBlockEntity.class, GIGANTIC_POKEDOLL_SABLEYE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySableyeBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SABLEYE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSentretBlockEntity.class, GIGANTIC_POKEDOLL_SENTRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySentretBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SENTRET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSmolivBlockEntity.class, GIGANTIC_POKEDOLL_SMOLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySmolivBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SMOLIV_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSnorlaxBlockEntity.class, GIGANTIC_POKEDOLL_SNORLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySnorlaxBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SNORLAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSquirtleBlockEntity.class, GIGANTIC_POKEDOLL_SQUIRTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySquirtleBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SQUIRTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSwinubBlockEntity.class, GIGANTIC_POKEDOLL_SWINUB_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySwinubBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SWINUB_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticVenusaurBlockEntity.class, GIGANTIC_POKEDOLL_VENUSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyVenusaurBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_VENUSAUR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticWartortleBlockEntity.class, GIGANTIC_POKEDOLL_WARTORTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyWartortleBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_WARTORTLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticWashingMachineBlockEntity.class, GIGANTIC_POKEDOLL_WASHING_MACHINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticWooperBlockEntity.class, GIGANTIC_POKEDOLL_WOOPER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyWooperBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_WOOPER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGastlyBlockEntity.class, POKEDOLL_GASTLY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyGastlyBlockEntity.class, POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGengarBlockEntity.class, POKEDOLL_GENGAR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyGengarBlockEntity.class, POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollDrifloonBlockEntity.class, POKEDOLL_DRIFLOON_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyDrifloonBlockEntity.class, POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollRookideeBlockEntity.class, POKEDOLL_ROOKIDEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyRookideeBlockEntity.class, POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCorvisquireBlockEntity.class, POKEDOLL_CORVISQUIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCorvisquireBlockEntity.class, POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCorviknightBlockEntity.class, POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCorviknightBlockEntity.class, POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollStonjournerBlockEntity.class, POKEDOLL_STONJOURNER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyStonjournerBlockEntity.class, POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCorviknightBlockEntity.class, GIGANTIC_POKEDOLL_CORVIKNIGHT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCorviknightBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CORVIKNIGHT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCorvisquireBlockEntity.class, GIGANTIC_POKEDOLL_CORVISQUIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCorvisquireBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CORVISQUIRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticDrifloonBlockEntity.class, GIGANTIC_POKEDOLL_DRIFLOON_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyDrifloonBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_DRIFLOON_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticGastlyBlockEntity.class, GIGANTIC_POKEDOLL_GASTLY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyGastlyBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_GASTLY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticGengarBlockEntity.class, GIGANTIC_POKEDOLL_GENGAR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyGengarBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_GENGAR_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticRookideeBlockEntity.class, GIGANTIC_POKEDOLL_ROOKIDEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyRookideeBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_ROOKIDEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticStonjournerBlockEntity.class, GIGANTIC_POKEDOLL_STONJOURNER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyStonjournerBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_STONJOURNER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollEeveeBlockEntity.class, POKEDOLL_EEVEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyEeveeBlockEntity.class, POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSandygastBlockEntity.class, POKEDOLL_SANDYGAST_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySandygastBlockEntity.class, POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollPalossandBlockEntity.class, POKEDOLL_PALOSSAND_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyPalossandBlockEntity.class, POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGholdengoBlockEntity.class, POKEDOLL_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyGholdengoBlockEntity.class, POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollNetheriteGholdengoBlockEntity.class, POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyNetheriteGholdengoBlockEntity.class, POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticEeveeBlockEntity.class, GIGANTIC_POKEDOLL_EEVEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyEeveeBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_EEVEE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticGholdengoBlockEntity.class, GIGANTIC_POKEDOLL_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyGholdengoBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticNetheriteGholdengoBlockEntity.class, GIGANTIC_POKEDOLL_NETHERITE_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyNetheriteGholdengoBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_NETHERITE_GHOLDENGO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticPalossandBlockEntity.class, GIGANTIC_POKEDOLL_PALOSSAND_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyPalossandBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_PALOSSAND_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSandygastBlockEntity.class, GIGANTIC_POKEDOLL_SANDYGAST_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySandygastBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SANDYGAST_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShellderBlockEntity.class, POKEDOLL_SHELLDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyShellderBlockEntity.class, POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCloysterBlockEntity.class, POKEDOLL_CLOYSTER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCloysterBlockEntity.class, POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollWailmerBlockEntity.class, POKEDOLL_WAILMER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyWailmerBlockEntity.class, POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollWailordBlockEntity.class, POKEDOLL_WAILORD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyWailordBlockEntity.class, POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollTropiusBlockEntity.class, POKEDOLL_TROPIUS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyTropiusBlockEntity.class, POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollKyogreBlockEntity.class, POKEDOLL_KYOGRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyKyogreBlockEntity.class, POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCloysterBlockEntity.class, GIGANTIC_POKEDOLL_CLOYSTER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCloysterBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CLOYSTER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticKyogreBlockEntity.class, GIGANTIC_POKEDOLL_KYOGRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyKyogreBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_KYOGRE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShellderBlockEntity.class, GIGANTIC_POKEDOLL_SHELLDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyShellderBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SHELLDER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticTropiusBlockEntity.class, GIGANTIC_POKEDOLL_TROPIUS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyTropiusBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_TROPIUS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticWailmerBlockEntity.class, GIGANTIC_POKEDOLL_WAILMER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyWailmerBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_WAILMER_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticWailordBlockEntity.class, GIGANTIC_POKEDOLL_WAILORD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyWailordBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_WAILORD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticMarshadowBlockEntity.class, GIGANTIC_POKEDOLL_MARSHADOW_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyMarshadowBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticMarshadowZenithBlockEntity.class, GIGANTIC_POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyMarshadowZenithBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticPhantumpBlockEntity.class, GIGANTIC_POKEDOLL_PHANTUMP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyPhantumpBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticPumpkabooBlockEntity.class, GIGANTIC_POKEDOLL_PUMPKABOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyPumpkabooBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticTrevenantBlockEntity.class, GIGANTIC_POKEDOLL_TREVENANT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyTrevenantBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticBellossomBlockEntity.class, GIGANTIC_POKEDOLL_BELLOSSOM_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyBellossomBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticMimikyuBlockEntity.class, GIGANTIC_POKEDOLL_MIMIKYU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyMimikyuBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticRowletBlockEntity.class, GIGANTIC_POKEDOLL_ROWLET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyRowletBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticBearticBlockEntity.class, GIGANTIC_POKEDOLL_BEARTIC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyBearticBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCetoddleBlockEntity.class, GIGANTIC_POKEDOLL_CETODDLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCetoddleBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticCubchooBlockEntity.class, GIGANTIC_POKEDOLL_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyCubchooBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticAnimatedCubchooBlockEntity.class, GIGANTIC_POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyAnimatedCubchooBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticDelibirdBlockEntity.class, GIGANTIC_POKEDOLL_DELIBIRD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyDelibirdBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticEiscueBlockEntity.class, GIGANTIC_POKEDOLL_EISCUE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyEiscueBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticFrigibaxBlockEntity.class, GIGANTIC_POKEDOLL_FRIGIBAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyFrigibaxBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticFroslassBlockEntity.class, GIGANTIC_POKEDOLL_FROSLASS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyFroslassBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticGlalieBlockEntity.class, GIGANTIC_POKEDOLL_GLALIE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyGlalieBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticHeadpileBlockEntity.class, GIGANTIC_EISCUE_HEAD_PILE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyHeadpileBlockEntity.class, GIGANTIC_SHINY_EISCUE_HEAD_PILE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticLuvdiscBlockEntity.class, GIGANTIC_POKEDOLL_LUVDISC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyLuvdiscBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticNoiceBlockEntity.class, GIGANTIC_POKEDOLL_NOICE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyNoiceBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_NOICE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticPiloswineBlockEntity.class, GIGANTIC_POKEDOLL_PILOSWINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyPiloswineBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticRioluBlockEntity.class, GIGANTIC_POKEDOLL_RIOLU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyRioluBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSnoruntBlockEntity.class, GIGANTIC_POKEDOLL_SNORUNT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySnoruntBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSnoruntFamilyBlockEntity.class, GIGANTIC_POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySnoruntFamilyBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSphealBlockEntity.class, GIGANTIC_POKEDOLL_SPHEAL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinySphealBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticTreeckoBlockEntity.class, GIGANTIC_POKEDOLL_TREECKO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticShinyTreeckoBlockEntity.class, GIGANTIC_POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGiganticSkibidiMewletBlockEntity.class, GIGANTIC_POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollPhantumpBlockEntity.class, POKEDOLL_PHANTUMP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyPhantumpBlockEntity.class, POKEDOLL_SHINY_PHANTUMP_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollPumpkabooBlockEntity.class, POKEDOLL_PUMPKABOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyPumpkabooBlockEntity.class, POKEDOLL_SHINY_PUMPKABOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollTrevenantBlockEntity.class, POKEDOLL_TREVENANT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyTrevenantBlockEntity.class, POKEDOLL_SHINY_TREVENANT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMarshadowBlockEntity.class, POKEDOLL_MARSHADOW_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyMarshadowBlockEntity.class, POKEDOLL_SHINY_MARSHADOW_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMarshadowZenithBlockEntity.class, POKEDOLL_MARSHADOW_ZENITH_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyMarshadowZenithBlockEntity.class, POKEDOLL_SHINY_MARSHADOW_ZENITH_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollBellossomBlockEntity.class, POKEDOLL_BELLOSSOM_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyBellossomBlockEntity.class, POKEDOLL_SHINY_BELLOSSOM_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollRowletBlockEntity.class, POKEDOLL_ROWLET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyRowletBlockEntity.class, POKEDOLL_SHINY_ROWLET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMimikyuBlockEntity.class, POKEDOLL_MIMIKYU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyMimikyuBlockEntity.class, POKEDOLL_SHINY_MIMIKYU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollPiloswineBlockEntity.class, POKEDOLL_PILOSWINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyPiloswineBlockEntity.class, POKEDOLL_SHINY_PILOSWINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCubchooBlockEntity.class, POKEDOLL_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCubchooBlockEntity.class, POKEDOLL_SHINY_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollBearticBlockEntity.class, POKEDOLL_BEARTIC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyBearticBlockEntity.class, POKEDOLL_SHINY_BEARTIC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollEiscueBlockEntity.class, POKEDOLL_EISCUE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyEiscueBlockEntity.class, POKEDOLL_SHINY_EISCUE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollNoiceBlockEntity.class, POKEDOLL_EISCUE_NOICE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyNoiceBlockEntity.class, POKEDOLL_SHINY_EISCUE_NOICE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(EiscueHeadpileBlockEntity.class, EISCUE_HEAD_PILE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCetoddleBlockEntity.class, POKEDOLL_CETODDLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyCetoddleBlockEntity.class, POKEDOLL_SHINY_CETODDLE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollLuvdiscCushionBlockEntity.class, POKEDOLL_LUVDISC_CUSHION_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollDelibirdBlockEntity.class, POKEDOLL_DELIBIRD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyDelibirdBlockEntity.class, POKEDOLL_SHINY_DELIBIRD_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollTreeckoBlockEntity.class, POKEDOLL_TREECKO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyTreeckoBlockEntity.class, POKEDOLL_SHINY_TREECKO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSnoruntBlockEntity.class, POKEDOLL_SNORUNT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySnoruntBlockEntity.class, POKEDOLL_SHINY_SNORUNT_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollGlalieBlockEntity.class, POKEDOLL_GLALIE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyGlalieBlockEntity.class, POKEDOLL_SHINY_GLALIE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSphealBlockEntity.class, POKEDOLL_SPHEAL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySphealBlockEntity.class, POKEDOLL_SHINY_SPHEAL_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollLuvdiscBlockEntity.class, POKEDOLL_LUVDISC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyLuvdiscBlockEntity.class, POKEDOLL_SHINY_LUVDISC_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollRioluBlockEntity.class, POKEDOLL_RIOLU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyRioluBlockEntity.class, POKEDOLL_SHINY_RIOLU_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollFroslassBlockEntity.class, POKEDOLL_FROSLASS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyFroslassBlockEntity.class, POKEDOLL_SHINY_FROSLASS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollFrigibaxBlockEntity.class, POKEDOLL_FRIGIBAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyFrigibaxBlockEntity.class, POKEDOLL_SHINY_FRIGIBAX_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollAnimatedCubchooBlockEntity.class, POKEDOLL_ANIMATED_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinyAnimatedCubchooBlockEntity.class, POKEDOLL_SHINY_ANIMATED_CUBCHOO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSnoruntFamilyBlockEntity.class, POKEDOLL_SNORUNT_FAMILY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollShinySnoruntFamilyBlockEntity.class, POKEDOLL_SHINY_SNORUNT_FAMILY_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollSkibidiMewletBlockEntity.class, POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(EiscueShinyHeadpileBlockEntity.class, EISCUE_SHINY_HEAD_PILE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(A09RobertFigurineBlockEntity.class, A09ROBERT_FIGURINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(RedCommunismFigurineBlockEntity.class, RED_COMMUNISM_FIGURINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(Tropsic0FigurineBlockEntity.class, TROPSIC0_FIGURINE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMik03FigurineBlockEntity.class, FIGURINE_MIK_03_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollPohelloFigurineBlockEntity.class, FIGURINE_POHELLO_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollCheezygrateFigurineBlockEntity.class, FIGURINE_CHEEZYGRATE_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollExhsFigurineBlockEntity.class, FIGURINE_EXHS_BLOCK_ENTITY.get());
+		BlockEntityTypeRegistry.register(PokedollMorphFigurineBlockEntity.class, FIGURINE___MORPH_BLOCK_ENTITY.get());
 	}
 
 }

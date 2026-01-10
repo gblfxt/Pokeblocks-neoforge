@@ -1,13 +1,14 @@
 package dev.mrshawn.pokeblocks.block.entity.headpile;
 
 import dev.mrshawn.pokeblocks.block.entity.PokedollBlockEntity;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.nbt.NbtCompound;
-import net.minecraft.network.listener.ClientPlayPacketListener;
-import net.minecraft.network.packet.Packet;
-import net.minecraft.network.packet.s2c.play.BlockEntityUpdateS2CPacket;
-import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderLookup;
 import org.jetbrains.annotations.Nullable;
 
 public abstract class HeadPileBlockEntity extends PokedollBlockEntity {
@@ -21,27 +22,27 @@ public abstract class HeadPileBlockEntity extends PokedollBlockEntity {
 	// Override this method to create sync packet
 	@Nullable
 	@Override
-	public Packet<ClientPlayPacketListener> toUpdatePacket() {
-		return BlockEntityUpdateS2CPacket.create(this);
+	public Packet<ClientGamePacketListener> getUpdatePacket() {
+		return ClientboundBlockEntityDataPacket.create(this);
 	}
 
 	// This is crucial - it tells the game what data to sync
 	@Override
-	public NbtCompound toInitialChunkDataNbt() {
-		NbtCompound nbt = new NbtCompound();
-		this.writeNbt(nbt);
+	public CompoundTag getUpdateTag(HolderLookup.Provider provider) {
+		CompoundTag nbt = new CompoundTag();
+		this.saveAdditional(nbt, provider);
 		return nbt;
 	}
 
 	@Override
-	public void writeNbt(NbtCompound nbt) {
-		super.writeNbt(nbt);
+	protected void saveAdditional(CompoundTag nbt, HolderLookup.Provider provider) {
+		super.saveAdditional(nbt, provider);
 		nbt.putInt("TextureIndex", currentTextureIndex);
 	}
 
 	@Override
-	public void readNbt(NbtCompound nbt) {
-		super.readNbt(nbt);
+	protected void loadAdditional(CompoundTag nbt, HolderLookup.Provider provider) {
+		super.loadAdditional(nbt, provider);
 		if (nbt.contains("TextureIndex")) {
 			currentTextureIndex = nbt.getInt("TextureIndex");
 			// Make sure index is in bounds
@@ -49,8 +50,8 @@ public abstract class HeadPileBlockEntity extends PokedollBlockEntity {
 		}
 
 		// This forces a visual refresh on the client
-		if (world != null && world.isClient()) {
-			world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+		if (level != null && level.isClientSide()) {
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
 		}
 	}
 
@@ -62,11 +63,11 @@ public abstract class HeadPileBlockEntity extends PokedollBlockEntity {
 		currentTextureIndex = (currentTextureIndex + 1) % getTexturePaths().length;
 
 		// Mark for sync with client
-		markDirty();
+		setChanged();
 
 		// If we're on the server, need to explicitly sync with clients
-		if (world != null && !world.isClient()) {
-			world.updateListeners(pos, getCachedState(), getCachedState(), 3);
+		if (level != null && !level.isClientSide()) {
+			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
 		}
 		return true;
 	}

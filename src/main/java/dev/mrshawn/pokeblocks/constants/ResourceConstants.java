@@ -236,7 +236,7 @@ public class ResourceConstants {
 	public static final String POKEDOLL_SHINY_TREECKO_TEXTURE = "pokedoll_treecko_shiny_texture.png";
 	public static final String POKEDOLL_TREECKO_MODEL = "pokedoll_treecko.geo.json";
 	public static final String POKEDOLL_TREECKO_ANIMATED_ANIMATION = "pokedoll_treecko.animation.json";
-	public static final String POKEDOLL_TREECKO_ANIMATED_ANIMATION_NAME = "animation.pokedoll_treecko.pose";
+	public static final String POKEDOLL_TREECKO_ANIMATED_ANIMATION_NAME = "animation.pokedoll_treecko.worldPositione";
 	public static final String POKEDOLL_SNORUNT_TEXTURE = "pokedoll_snorunt_texture.png";
 	public static final String POKEDOLL_SHINY_SNORUNT_TEXTURE = "pokedoll_snorunt_shiny_texture.png";
 	public static final String POKEDOLL_SNORUNT_MODEL = "pokedoll_snorunt.geo.json";
@@ -253,12 +253,12 @@ public class ResourceConstants {
 	public static final String POKEDOLL_SHINY_RIOLU_TEXTURE = "pokedoll_riolu_shiny_texture.png";
 	public static final String POKEDOLL_RIOLU_MODEL = "pokedoll_riolu.geo.json";
 	public static final String POKEDOLL_RIOLU_ANIMATED_ANIMATION = "pokedoll_riolu.animation.json";
-	public static final String POKEDOLL_RIOLU_ANIMATED_ANIMATION_NAME = "animation.model.pose";
+	public static final String POKEDOLL_RIOLU_ANIMATED_ANIMATION_NAME = "animation.model.worldPositione";
 	public static final String POKEDOLL_FROSLASS_TEXTURE = "pokedoll_froslass_texture.png";
 	public static final String POKEDOLL_SHINY_FROSLASS_TEXTURE = "pokedoll_froslass_shiny_texture.png";
 	public static final String POKEDOLL_FROSLASS_MODEL = "pokedoll_froslass.geo.json";
 	public static final String POKEDOLL_FROSLASS_ANIMATED_ANIMATION = "pokedoll_froslass.animation.json";
-	public static final String POKEDOLL_FROSLASS_ANIMATED_ANIMATION_NAME = "animation.model.pose";
+	public static final String POKEDOLL_FROSLASS_ANIMATED_ANIMATION_NAME = "animation.model.worldPositione";
 	public static final String POKEDOLL_FRIGIBAX_TEXTURE = "pokedoll_frigibax_texture.png";
 	public static final String POKEDOLL_SHINY_FRIGIBAX_TEXTURE = "pokedoll_frigibax_shiny_texture.png";
 	public static final String POKEDOLL_FRIGIBAX_MODEL = "pokedoll_frigibax.geo.json";

@@ -4,23 +4,21 @@ import dev.mrshawn.pokeblocks.constants.ResourceConstants;
 import dev.mrshawn.pokeblocks.item.DollRarity;
 import dev.mrshawn.pokeblocks.item.client.PokedollBlockItemModel;
 import dev.mrshawn.pokeblocks.item.client.PokedollBlockItemRenderer;
-import net.fabricmc.fabric.api.item.v1.FabricItemSettings;
-import net.minecraft.block.Block;
-import net.minecraft.client.item.TooltipContext;
-import net.minecraft.client.render.item.BuiltinModelItemRenderer;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.ItemStack;
-import net.minecraft.text.Text;
-import net.minecraft.world.World;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.network.chat.Component;
 import software.bernie.geckolib.animatable.GeoItem;
 import software.bernie.geckolib.animatable.SingletonGeoAnimatable;
-import software.bernie.geckolib.animatable.client.RenderProvider;
-import software.bernie.geckolib.core.animatable.GeoAnimatable;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animatable.instance.SingletonAnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.*;
-import software.bernie.geckolib.core.object.PlayState;
+import software.bernie.geckolib.animatable.client.GeoRenderProvider;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animatable.instance.SingletonAnimatableInstanceCache;
+import software.bernie.geckolib.animation.*;
+import software.bernie.geckolib.animation.PlayState;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -29,13 +27,12 @@ import java.util.function.Supplier;
 public class PokedollBlockItem extends BlockItem implements GeoItem {
 
 	private AnimatableInstanceCache cache = new SingletonAnimatableInstanceCache(this);
-	private final Supplier<Object> renderProvider = GeoItem.makeRenderer(this);
 	private final Supplier<PokedollBlockItemModel> blockItemModelSupplier;
 	private final DollRarity rarity;
 	private final int dexNumber;
 
-	public PokedollBlockItem(Block block, Settings settings, DollRarity rarity, int dexNumber, Supplier<PokedollBlockItemModel> blockItemModelSupplier) {
-		super(block, settings);
+	public PokedollBlockItem(Block block, Item.Properties properties, DollRarity rarity, int dexNumber, Supplier<PokedollBlockItemModel> blockItemModelSupplier) {
+		super(block, properties);
 		this.rarity = rarity;
 		this.dexNumber = dexNumber;
 		SingletonGeoAnimatable.registerSyncedAnimatable(this);
@@ -43,7 +40,7 @@ public class PokedollBlockItem extends BlockItem implements GeoItem {
 	}
 
 	public PokedollBlockItem(Block block, DollRarity rarity, int dexNumber, Supplier<PokedollBlockItemModel> blockItemModelSupplier) {
-		super(block, new FabricItemSettings());
+		super(block, new Item.Properties());
 		this.rarity = rarity;
 		this.dexNumber = dexNumber;
 		SingletonGeoAnimatable.registerSyncedAnimatable(this);
@@ -51,20 +48,16 @@ public class PokedollBlockItem extends BlockItem implements GeoItem {
 	}
 
 	@Override
-	public void createRenderer(Consumer<Object> consumer) {
-		consumer.accept(new RenderProvider() {
+	public void createGeoRenderer(Consumer<GeoRenderProvider> consumer) {
+		consumer.accept(new GeoRenderProvider() {
 			private final PokedollBlockItemRenderer renderer = new PokedollBlockItemRenderer(blockItemModelSupplier.get());
 			@Override
-			public BuiltinModelItemRenderer getCustomRenderer() {
+			public BlockEntityWithoutLevelRenderer getGeoItemRenderer() {
 				return this.renderer;
 			}
 		});
 	}
 
-	@Override
-	public Supplier<Object> getRenderProvider() {
-		return renderProvider;
-	}
 
 	@Override
 	public void registerControllers(AnimatableManager.ControllerRegistrar controllerRegistrar) {
@@ -94,17 +87,15 @@ public class PokedollBlockItem extends BlockItem implements GeoItem {
 	}
 
 	@Override
-	public void appendTooltip(ItemStack stack, @Nullable World world, List<Text> tooltip, TooltipContext context) {
-//		tooltip.clear();
+	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
 		if (rarity != DollRarity.NONE) {
-//			tooltip.add(0, getColoredItemName(stack, rarity)); // Add the colored item name first
-			tooltip.add(1, Text.empty());
-			tooltip.add(2, Text.literal(rarity.getDisplayName()).formatted(rarity.getColor()));
+			tooltip.add(Component.empty());
+			tooltip.add(Component.literal(rarity.getDisplayName()).withStyle(rarity.getColor()));
 		}
 	}
 
-	private Text getColoredItemName(ItemStack stack, DollRarity rarity) {
-		return stack.getName().copy().formatted(rarity.getColor());
+	private Component getColoredItemName(ItemStack stack, DollRarity rarity) {
+		return stack.getHoverName().copy().withStyle(rarity.getColor());
 	}
 
 }

@@ -1,20 +1,20 @@
 package dev.mrshawn.pokeblocks.entity.client;
 
 import dev.mrshawn.pokeblocks.entity.custom.SittableEntity;
-import net.minecraft.client.render.Frustum;
-import net.minecraft.client.render.entity.EntityRenderer;
-import net.minecraft.client.render.entity.EntityRendererFactory;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.culling.Frustum;
+import net.minecraft.client.renderer.entity.EntityRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
 
 public class SittableRenderer extends EntityRenderer<SittableEntity> {
 
-	public SittableRenderer(EntityRendererFactory.Context ctx) {
+	public SittableRenderer(EntityRendererProvider.Context ctx) {
 		super(ctx);
 	}
 
 	@Override
-	public Identifier getTexture(SittableEntity entity) {
-		return null;
+	public ResourceLocation getTextureLocation(SittableEntity entity) {
+		return ResourceLocation.withDefaultNamespace("textures/misc/white.png");
 	}
 
 	@Override

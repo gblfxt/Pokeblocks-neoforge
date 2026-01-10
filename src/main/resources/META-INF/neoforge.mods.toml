@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+issueTrackerURL="https://github.com/Shawn11564/Pokeblocks/issues"
+
+[[mods]]
+modId="pokeblocks"
+version="1.5.0-1.21.1"
+displayName="Pokeblocks"
+displayURL="https://github.com/Shawn11564/Pokeblocks"
+authors="mrshawn"
+description='''Pokemon-themed decoration blocks and plushies for Cobblemon!'''
+
+[[dependencies.pokeblocks]]
+    modId="geckolib"
+    type="required"
+    versionRange="[4.7,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.pokeblocks]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.0,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.pokeblocks]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"

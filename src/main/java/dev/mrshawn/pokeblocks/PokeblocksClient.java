@@ -10,19 +10,24 @@ import dev.mrshawn.pokeblocks.constants.ResourceConstants;
 import dev.mrshawn.pokeblocks.entity.ModEntities;
 import dev.mrshawn.pokeblocks.entity.client.SittableRenderer;
 import dev.mrshawn.pokeblocks.utils.ServerHandler;
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.block.entity.BlockEntityType;
-import net.minecraft.client.render.block.entity.BlockEntityRendererFactories;
 
-public class PokeblocksClient implements ClientModInitializer {
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import java.util.function.Supplier;
+
+@EventBusSubscriber(modid = Pokeblocks.MOD_ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+public class PokeblocksClient {
 
 	private static final float SCALE = 2.0f;
 
-	@Override
-	public void onInitializeClient() {
-		EntityRendererRegistry.register(ModEntities.SITTABLE, SittableRenderer::new);
-		ServerHandler.register();
+	@SubscribeEvent
+	public static void onClientSetup(FMLClientSetupEvent event) {
+		EntityRenderers.register(ModEntities.SITTABLE.get(), SittableRenderer::new);
 
 		registerScaledBlockEntityRenderer(
 			ModBlockEntities.GIGANTIC_POKEDOLL_SKIBIDI_MEWLET_BLOCK_ENTITY,
@@ -1993,38 +1998,42 @@ public class PokeblocksClient implements ClientModInitializer {
 		);
 	}
 
-	private static <T extends PokedollBlockEntity> void registerBlockEntityRenderer(BlockEntityType<T> type, String modelResourcePath, String textureResourcePath, String animationResourcePath) {
+	private static <T extends PokedollBlockEntity> void registerBlockEntityRenderer(Supplier<BlockEntityType<T>> typeSupplier, String modelResourcePath, String textureResourcePath, String animationResourcePath) {
+		BlockEntityType<T> type = typeSupplier.get();
 		PokedollBlockModel blockModel = new PokedollBlockModel(
 				modelResourcePath,
 				textureResourcePath,
 				animationResourcePath
 		);
-		BlockEntityRendererFactories.register(type, context -> new PokedollBlockRenderer(context, blockModel));
+		BlockEntityRenderers.register(type, context -> new PokedollBlockRenderer(context, blockModel));
 	}
 
-	private static <T extends PokedollBlockEntity> void registerBlockEntityRenderer(BlockEntityType<T> type, String modelResourcePath, String textureResourcePath) {
-		registerBlockEntityRenderer(type, modelResourcePath, textureResourcePath, ResourceConstants.GENERIC_ANIMATION_PATH);
+	private static <T extends PokedollBlockEntity> void registerBlockEntityRenderer(Supplier<BlockEntityType<T>> typeSupplier, String modelResourcePath, String textureResourcePath) {
+		registerBlockEntityRenderer(typeSupplier, modelResourcePath, textureResourcePath, ResourceConstants.GENERIC_ANIMATION_PATH);
 	}
 
-	private static <T extends PokedollBlockEntity> void registerBlockEntityRenderer(BlockEntityType<T> type, PokedollBlockModel blockModel) {
-		BlockEntityRendererFactories.register(type, context -> new PokedollBlockRenderer(context, blockModel));
+	private static <T extends PokedollBlockEntity> void registerBlockEntityRenderer(Supplier<BlockEntityType<T>> typeSupplier, PokedollBlockModel blockModel) {
+		BlockEntityType<T> type = typeSupplier.get();
+		BlockEntityRenderers.register(type, context -> new PokedollBlockRenderer(context, blockModel));
 	}
 
-	private static <T extends PokedollBlockEntity> void registerScaledBlockEntityRenderer(BlockEntityType<T> type, String modelResourcePath, String textureResourcePath, String animationResourcePath, float scale) {
+	private static <T extends PokedollBlockEntity> void registerScaledBlockEntityRenderer(Supplier<BlockEntityType<T>> typeSupplier, String modelResourcePath, String textureResourcePath, String animationResourcePath, float scale) {
+		BlockEntityType<T> type = typeSupplier.get();
 		PokedollBlockModel blockModel = new PokedollBlockModel(
 				modelResourcePath,
 				textureResourcePath,
 				animationResourcePath
 		);
-		BlockEntityRendererFactories.register(type, context -> new PokedollScaledBlockRenderer(context, blockModel, scale));
+		BlockEntityRenderers.register(type, context -> new PokedollScaledBlockRenderer(context, blockModel, scale));
 	}
 
-	private static <T extends PokedollBlockEntity> void registerScaledBlockEntityRenderer(BlockEntityType<T> type, String modelResourcePath, String textureResourcePath, float scale) {
-		registerScaledBlockEntityRenderer(type, modelResourcePath, textureResourcePath, ResourceConstants.GENERIC_ANIMATION_PATH, scale);
+	private static <T extends PokedollBlockEntity> void registerScaledBlockEntityRenderer(Supplier<BlockEntityType<T>> typeSupplier, String modelResourcePath, String textureResourcePath, float scale) {
+		registerScaledBlockEntityRenderer(typeSupplier, modelResourcePath, textureResourcePath, ResourceConstants.GENERIC_ANIMATION_PATH, scale);
 	}
 
-	private static <T extends PokedollBlockEntity> void registerScaledBlockEntityRenderer(BlockEntityType<T> type, PokedollBlockModel blockModel, float scale) {
-		BlockEntityRendererFactories.register(type, context -> new PokedollScaledBlockRenderer(context, blockModel, scale));
+	private static <T extends PokedollBlockEntity> void registerScaledBlockEntityRenderer(Supplier<BlockEntityType<T>> typeSupplier, PokedollBlockModel blockModel, float scale) {
+		BlockEntityType<T> type = typeSupplier.get();
+		BlockEntityRenderers.register(type, context -> new PokedollScaledBlockRenderer(context, blockModel, scale));
 	}
 
 }
