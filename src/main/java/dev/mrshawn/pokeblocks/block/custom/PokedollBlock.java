@@ -18,9 +18,13 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
 
 import java.util.function.Supplier;
 
@@ -123,5 +127,19 @@ public class PokedollBlock<T extends BlockEntity> extends BaseEntityBlock {
 		} else {
 			return super.getShape(state, world, pos, context);
 		}
+	}
+
+	/**
+	 * Ensure the block drops itself when broken.
+	 * This overrides BaseEntityBlock's default behavior to guarantee drops.
+	 */
+	@Override
+	protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+		List<ItemStack> drops = super.getDrops(state, params);
+		// If no drops from loot table, drop the block itself
+		if (drops.isEmpty()) {
+			drops.add(new ItemStack(this.asItem()));
+		}
+		return drops;
 	}
 }
